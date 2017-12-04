@@ -36,6 +36,17 @@ have 3 mandatory git repos, and maybe also 3 optional extras.
         *   `venv-build.yml` - playbook to build venvs
         *   `library_python/packager/` - defines the `install_package`
             module which the playbooks use to install venvs
+        *   `roles/`
+            *   `deployer/`
+                *   `templates/ardana-init.bash.j2` - the template for
+                    the bash script which is (with the traditional
+                    build/deployment model used by HLM) injected into
+                    the product release .iso and run by the customer
+                    at the beginning of the install to unpack things
+                    and start setting up the deployer node.  The
+                    injection is done by
+                    `tasks/_create_deployer_tarball.yml` in this same
+                    `deployer` ansible role.
     *   `scratch-*/` (e.g. `scratch-hp_prerelease_ocata/`; the name
         comes from the `defaultbranch` config value in `.gitreview` at
         the top of this repo) - contains all the build artifacts
