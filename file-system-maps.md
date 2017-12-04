@@ -27,7 +27,9 @@ have 3 mandatory git repos, and maybe also 3 optional extras.
         *   `build-hlinux-artifacts` - retrieves OS installation ISOs
             for hlinux/RHEL/SLES, Octavia amphora (VM image containing
             HAproxy); builds Vagrant boxes and hLinux `.ova`; stores
-            in `~/.cache-ardana/hp_prerelease_ocata/images`
+            in `~/.cache-ardana/master/images` (where `master` comes
+            from the `defaultbranch` config value in `.gitreview` at
+            the top of this repo)
     *   `ansible/` - all the ansible playbooks for bootstrapping deployment
         *   `dev-env-install.yml` - set up host system environment
         *   `get-ansible-sources.yml` and `get-venv-sources.yml` -
@@ -47,7 +49,7 @@ have 3 mandatory git repos, and maybe also 3 optional extras.
                     injection is done by
                     `tasks/_create_deployer_tarball.yml` in this same
                     `deployer` ansible role.
-    *   `scratch-*/` (e.g. `scratch-hp_prerelease_ocata/`; the name
+    *   `scratch-*/` (e.g. `scratch-master/`; the name
         comes from the `defaultbranch` config value in `.gitreview` at
         the top of this repo) - contains all the build artifacts
         *   `boxes/` - the Vagrant boxes
@@ -104,14 +106,14 @@ have 3 mandatory git repos, and maybe also 3 optional extras.
 
 These all live under `~/.cache-ardana/`:
 
-*   `hp_prerelease_ocata/` (name comes from `defaultbranch` in
+*   `master/` (name comes from `defaultbranch` in
     `ardana-dev-tools/.gitreview` as for scratch directory above)
     *   `images/` - ISOs and VM disk images for hLinux, SLES etc.
 *   `sources/` - git repos for all the sources of individual service components
     (ansible, UI, etc.)
     *   `bare/` - bare repos (no working trees)
-    *   `hp-prerelease-ocata/` - working trees checked out at
-        `hp/prerelease/ocata` or whatever the chosen branch is
+    *   `master/` - working trees checked out at `master` or whatever
+        the chosen branch is
 
 ## The deployer node
 
