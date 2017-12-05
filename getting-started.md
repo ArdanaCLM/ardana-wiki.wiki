@@ -4,7 +4,7 @@
 * [Useful Links](#user-content-useful-links)
 * [Known Issues](#user-content-known-issues)
 * [Clone the basic repos](#user-content-clone-the-basic-repos)
-  * [Clone the other gitlab based repos](#user-content-clone-the-other-gitlab-based-repos)
+  * [Clone the other repos](#user-content-clone-the-other-repos)
 * [Setting up your environment](#user-content-setting-up-your-environment)
   * [Specifying the site from which to retrieve artifacts and git repos](#user-content-specifying-the-site-from-which-to-retrieve-artifacts-and-git-repos)
   * [Using a newer version of Vagrant](#user-content-using-a-newer-version-of-vagrant)
@@ -51,18 +51,25 @@
 
 ## Clone the basic repos
 
-You should create a new directory and clone the following git repos, served by the ardana group, to your local system:
+You should create a new directory and clone the following git repos,
+served by the ardana group, to your local system:
 
 * [ardana/ardana-dev-tools.git](https://gerrit.suse.provo.cloud/ardana/ardana-dev-tools.git)
 * [ardana/ardana-input-model.git](https://gerrit.suse.provo.cloud/ardana/ardana-input-model)
 * [ardana/logging-ansible.git](https://gerrit.suse.provo.cloud/ardana/logging-ansible)
 
-These 3 git repos contain the necessary changes to allow you to run the astack.sh command to create a deployerincloud-lite model based cloud.
+These 3 git repos contain the necessary changes to allow you to run
+the `astack.sh` command to create a `deployerincloud-lite` model based
+cloud.
 
 **NOTE: The ardana-input-model.git repo must be cloned at the same level as the ardana-dev-tools.git repo.**
 
-### Clone the other gitlab based repos
-If you see issues with being prompted for passwords for gitlab.suse.de based repos when astack.sh driven tooling attempts to clone or update repos, this can be avoided by cloning the remaining repos in the same directory as `ardana-dev-tools`:
+### Clone the other repos
+
+If you see issues with being prompted for passwords when
+`astack.sh`-driven tooling attempts to clone or update repos, this can
+be avoided by cloning the remaining repos in the same directory as
+`ardana-dev-tools`:
 
 * [ardana/ardana-ansible.git](https://gerrit.suse.provo.cloud/ardana/ardana-ansible)
 * [ardana/osconfig-ansible.git](https://gerrit.suse.provo.cloud/ardana/osconfig-ansible)
@@ -70,32 +77,45 @@ If you see issues with being prompted for passwords for gitlab.suse.de based rep
 
 ## Setting up your environment
 
-At a minimum you shouldn't need to setup anything in your environment to be able to use astack.sh. However there are some options available to fine tune your workflow.
+At a minimum you shouldn't need to setup anything in your environment
+to be able to use astack.sh. However there are some options available
+to fine tune your workflow.
 
 ### Specifying the site from which to retrieve artifacts and git repos
 
-The boostrap branch should default to using the provo site, but if desired you can specify it explicitly, or specify default if you need to point at the older HOS default site.
+The boostrap branch should default to using the provo site, but if
+desired you can specify it explicitly, or specify default if you need
+to point at the older HOS default site.
 
 For completeness you may want to use the following:
 
     export ARDANA_SITE=provo
 
-This sets Ansible's `site` variable which is used to look up a bunch of per-site configuration defined in `ardana-dev-tools/ansible/roles/dev-env/defaults/site-configs.yml`.
+This sets Ansible's `site` variable which is used to look up a bunch
+of per-site configuration defined in
+`ardana-dev-tools/ansible/roles/dev-env/defaults/site-configs.yml`.
 
 ### Using a newer version of Vagrant
 
-The default version of Vagrant (1.7.2) is quite old, and is dictated by a need to maintain backwards compatibility with older HOS builds.
+The default version of Vagrant (1.7.2) is quite old, and is dictated
+by a need to maintain backwards compatibility with older HOS builds.
 
-You can opt to use a newer one by setting up two environment variables as follows:
+You can opt to use a newer one by setting up two environment variables
+as follows:
 
     export ARDANA_DEVELOPER=true
     export ARDANA_VAGRANT_VERSION=1.8.7
 
-NOTE: If you have previously built your vagrant plugins with Vagrant 1.7.x you will need to delete the vagrant gems area under `~/.vagrant.d` or just delete the directory entirely if you have no local state you wish to maintain.
+NOTE: If you have previously built your vagrant plugins with Vagrant
+1.7.x you will need to delete the vagrant gems area under
+`~/.vagrant.d` or just delete the directory entirely if you have no
+local state you wish to maintain.
 
 ### May need to workaround locale issues
 
-@jsuchome reported that `astack.sh` may not be happy with some locales and you may need to set the LANG environment variable to overcome this, e.g.
+@jsuchome reported that `astack.sh` may not be happy with some locales
+and you may need to set the LANG environment variable to overcome
+this, e.g.
 
     export LANG=C
 
@@ -112,61 +132,90 @@ This will create a three node cloud:
 
 ### Connecting to your cloud via CLI or Horizon UI
 
-Once you have deployed your cloud you will need to log in to the deployer node (`ccn-0001` in the case of `deployerincloud-lite`) to obtain the basic admin credentials, e.g. `service.osrc` or `keystone.osrc`, which can be used to manage relevant resources, or create additional accounts.
+Once you have deployed your cloud you will need to log in to the
+deployer node (`ccn-0001` in the case of `deployerincloud-lite`) to
+obtain the basic admin credentials, e.g. `service.osrc` or
+`keystone.osrc`, which can be used to manage relevant resources, or
+create additional accounts.
 
-Additionally if you look at the `OS_AUTH_URL` entry in those creds files, you will see the IP address at which the Horizon UI can be accessed, from the host system.
+Additionally if you look at the `OS_AUTH_URL` entry in those creds
+files, you will see the IP address at which the Horizon UI can be
+accessed, from the host system.
 
-NOTE: You may need to retrieve the _**helion**_ cert from the deployer, and install it on the system where you are running your web browser, similarly to the documented Debian/Ubuntu instructions [here in the README.md](https://gerrit.suse.provo.cloud/ardana/ardana-dev-tools/blob/bootstrap/ocata/README.md#L495)
+NOTE: You may need to retrieve the _**helion**_ cert from the
+deployer, and install it on the system where you are running your web
+browser, similarly to the documented Debian/Ubuntu instructions [here
+in the
+README.md](https://gerrit.suse.provo.cloud/ardana/ardana-dev-tools/blob/bootstrap/ocata/README.md#L495)
 
 ### Creating a different cloud
 
-If you want to create one of the other clouds, e.g. minimal, deployerincloud, or padawan, then append the cloud name to the end of the astack.sh command line, e.g.:
+If you want to create one of the other clouds, e.g. `minimal`,
+`deployerincloud`, or `padawan`, then append the cloud name to the end
+of the `astack.sh` command line, e.g.:
 
     % ardana-dev-tools/bin/astack.sh --sles-compute padawan
 
-NOTE: padawan requires ~90G to setup & run reliably, so probably not a good idea to play with on a system with only 64G RAM.
+NOTE: `padawan` requires ~90G to setup & run reliably, so probably not
+a good idea to play with on a system with only 64G RAM.
 
 ### Destroying a running cloud
 
-You can destroy a running cloud, and cleanup your system by running the cleanup-slave script, e.g.
+You can destroy a running cloud, and cleanup your system by running
+the `cleanup-slave` script, e.g.
 
     % ardana-dev-tools/bin/cleanup-slave
 
 ## Re-deploying using same inputs
 
-If you have successfully deployed a cloud, and don't need to update any of the components then you can quick deploy a new cloud using the `--tarball` option to `astack.sh`.
+If you have successfully deployed a cloud, and don't need to update
+any of the components then you can quick deploy a new cloud using the
+`--tarball` option to `astack.sh`.
 
-For example if you deployed a `minimal` cloud previously to validate that all the components build and deploy successfully, with this command:
+For example if you deployed a `minimal` cloud previously to validate
+that all the components build and deploy successfully, with this
+command:
 
     % ardana-dev-tools/bin/astack.sh --sles minimal
 
-Then you can re-deploy as a `deployerincloud-lite`, without having to rebuild anything, as follows:
+Then you can re-deploy as a `deployerincloud-lite`, without having to
+rebuild anything, as follows:
 
     % ardana-dev-tools/bin/cleanup-slave
     % mv ardana-dev-tools/scratch-hp_prerelease_ocata/deployer_output/hos-5.5.0-2017*.tar .
     % ardana-dev-tools/bin/astack.sh --no-setup --tarball $(readlink -e hos-5.5.0-2017*.tar | sort | tail -1)  --sles-compute deployerincloud-lite
 
 
-This will re-use the _**deployer tarball**_ from the previous run, and skip the setup and build phases, and just provision the cloud, and deploy it.
+This will re-use the _**deployer tarball**_ from the previous run, and
+skip the setup and build phases, and just provision the cloud, and
+deploy it.
 
-NOTE: If you previously did not specify either `--sles` or `--sles-compute` the existing tarball won't contain SLES venvs, and cannot be used to deploy SLES computes.
+NOTE: If you previously did not specify either `--sles` or
+`--sles-compute` the existing tarball won't contain SLES venvs, and
+cannot be used to deploy SLES computes.
 
 ---
 
 ## Where to find logs
-The `ardana-dev-tools` tooling creates logs under the `ardana-dev-tools/logs` directory:
-  * `image-build` - logs generated by the packer command when building vagrant box images
-  * `vagrant` - logs generated by different vagrant based operations
-  * `venv` - logs associated with the building of the venvs for the different platforms.
+
+The `ardana-dev-tools` tooling creates logs under the
+`ardana-dev-tools/logs` directory:
+
+* `image-build` - logs generated by the packer command when building vagrant box images
+* `vagrant` - logs generated by different vagrant based operations
+* `venv` - logs associated with the building of the venvs for the different platforms.
 
 ### Ansible logs
-The logs associated with _**ansible**_ operations run on the deployer node can be found in the `~/.ansible/logs` on the deployer node.
+
+The logs associated with _**ansible**_ operations run on the deployer
+node can be found in the `~/.ansible/logs` on the deployer node.
 
 ---
 
 ## How `astack.sh` deploys a Cloud
 
-The `astack.sh` script drives a number of other scripts to setup the specified cloud, i.e. the following phases:
+The `astack.sh` script drives a number of other scripts to setup the
+specified cloud, i.e. the following phases:
 
   * Setup
       * NOTE: This phase can be skipped on subsequent runs using the `--no-setup` option to `astack.sh`
@@ -218,16 +267,28 @@ The `astack.sh` script drives a number of other scripts to setup the specified c
 
 ## How Vagrant is used
 
-Vagrant is used to bring up the VMs that make a cloud, using details specified in the input model associated with the specified cloud.
-Additionally Vagrant is used to bring up the Build VMs used to build venvs.
+Vagrant is used to bring up the VMs that make a cloud, using details
+specified in the input model associated with the specified cloud.
+
+Additionally Vagrant is used to bring up the build VMs used to build venvs.
 
 ### Anatomy of a HOS Vagrant Model
 
-The `Vagrantfile` in a HOS Vagrant Model is based around leveraging the `ardana-dev-tools/lib/ardana_vagrant_helper.rb` ruby library to do the action definition of the `Vagrantfile` content, based upon the `servers.yml` file specified in the `ardana-input-model/2.0/hp-cp/${cloud}/data` directory. The _**roles**_ assigned to the servers in that file are used to determine the memory, CPU and disk setup of the VMs created by Vagrant, as per the hash tables near the top of the `ardana_vagrant_helper.rb` file. Many of these allocations can be overridden using environment variables as well.
+The `Vagrantfile` in a HOS Vagrant Model is based around leveraging
+the `ardana-dev-tools/lib/ardana_vagrant_helper.rb` ruby library to do
+the action definition of the `Vagrantfile` content, based upon the
+`servers.yml` file specified in the
+`ardana-input-model/2.0/hp-cp/${cloud}/data` directory. The
+_**roles**_ assigned to the servers in that file are used to determine
+the memory, CPU and disk setup of the VMs created by Vagrant, as per
+the hash tables near the top of the `ardana_vagrant_helper.rb`
+file. Many of these allocations can be overridden using environment
+variables as well.
 
 #### Logs from Vagrant operations
 
-Logs for various vagrant operations can be found under `ardana-dev-tools/logs/vagrant`:
+Logs for various vagrant operations can be found under
+`ardana-dev-tools/logs/vagrant`:
 
   * `build-vagrant-vagrant-up.log` covers the bring-up and provisioning of the build VMs
   * `cloud-vagrant-up.log` covers the bring up and provisioning of the cloud VMs
@@ -235,7 +296,11 @@ Logs for various vagrant operations can be found under `ardana-dev-tools/logs/va
 
 #### SSH'ing to a running cloud
 
-Once a cloud has been deployed, a file called `astack-ssh-config` will be created in the `ardana-dev-tools/hos-vagrant-models/${cloud}-vagrant` which contains all the relevant SSH config settings extracted from Vagrant. This is done for 2 reasons:
+Once a cloud has been deployed, a file called `astack-ssh-config` will
+be created in the
+`ardana-dev-tools/hos-vagrant-models/${cloud}-vagrant` which contains
+all the relevant SSH config settings extracted from Vagrant. This is
+done for 2 reasons:
 
 1.  `ssh -F astack-ssh-config ${node}` is faster that `vagrant ssh ${node}`
 1.  If `astack.sh` was run in CI mode, which is specified via the `--ci` option, then the login account name will be `ardanauser` rather than `stack` but if you don't have the necessary environment variable set when you run `vagrant ssh ${node}` then Vagrant will still try to use `stack` and fail.
@@ -250,47 +315,68 @@ Compute nodes are **cpn-0001** and **cpn-0002** in this setup.
 
 ## Working with a deployed cloud
 
-When you run `astack.sh`, and either specify a cloud, or use the default one, which should be `deployerincloud-lite` for the Bootstrap work, this means you will use the Vagrant "model" as specified in the `ardana-dev-tools/hos-vagrant-models/${cloud}-vagrant` directory.
+When you run `astack.sh`, and either specify a cloud, or use the
+default one, which should be `deployerincloud-lite` for the Bootstrap
+work, this means you will use the Vagrant "model" as specified in the
+`ardana-dev-tools/hos-vagrant-models/${cloud}-vagrant` directory.
 
 ### Updating ansible source in a deployed developer cloud
 
-A utility script has been provided to allow you to update the ansible sources in a deployed developer cloud, and can be used as followed:
+A utility script has been provided to allow you to update the ansible
+sources in a deployed developer cloud, and can be used as followed:
 
-1. Update your ansible sources appropriately, e.g. clone & edit appropriate sources repo such as `nova-ansible`.
+1. Update your ansible sources appropriately, e.g. clone & edit
+   appropriate sources repo such as `nova-ansible`.
 1. Change to the `ardana-dev-tools/hos-vagrant-models/${cloud}-vagrant` directory
 1. Run `../../bin/update-ansible.sh ${ansible_repo_name}`
-   * If you want to run a specific playbook to deploy the updating the ansible sources, you can specify it on the end of the command line, e.g. `../../bin/update-ansible.sh nova-ansible nova-deploy.yml`
+   * If you want to run a specific playbook to deploy the updating the
+     ansible sources, you can specify it on the end of the command line,
+     e.g. `../../bin/update-ansible.sh nova-ansible nova-deploy.yml`
 
 ### Updating a venv in a deployed developer cloud
 
-A utility script has been provided to allow you to update a venv in a deployed developer cloud, and can be used as followed:
+A utility script has been provided to allow you to update a venv in a
+deployed developer cloud, and can be used as followed:
 
 1. Update your venv sources appropriately, e.g. clone & edit appropriate sources repos
 1. Change to the `ardana-dev-tools/hos-vagrant-models/${cloud}-vagrant` directory
 1. Run `../../bin/update-venv.sh ${venv}`
-   * If you want to run a specific playbook to deploy the updated venv, you can specify it on the end of the command line, e.g. `../../bin/update-venv.sh nova nova-deploy.yml`
-   * If you want to update the venv for a platform other than the default hlinux, i.e. update `nova` venv used on SLES computes, remember to include the `--sles` option when running `update-venv.sh`.
+   * If you want to run a specific playbook to deploy the updated
+     venv, you can specify it on the end of the command line,
+     e.g. `../../bin/update-venv.sh nova nova-deploy.yml`
+   * If you want to update the venv for a platform other than the
+     default hlinux, i.e. update `nova` venv used on SLES computes,
+     remember to include the `--sles` option when running
+     `update-venv.sh`.
 
 ### Find Horizon URL
 
-1. SSH into the deployer (`ssh -F ./astack-ssh-config ccn-0001`), and search in the `service.osrc` for the `OS_AUTH_URL` and `OS_PASSWORD`
-1. In your local host create a tunnel: `ssh -N -L 8443:IP_AUTH_URL:443 ardana@IP_YOUR_SLOT`
+1. SSH into the deployer (`ssh -F ./astack-ssh-config ccn-0001`), and
+   search in the `service.osrc` for the `OS_AUTH_URL` and
+   `OS_PASSWORD`
+1. In your local host create a tunnel: `ssh -N -L 8443:IP_AUTH_URL:443
+   ardana@IP_YOUR_SLOT`
 1. Point your browser to https://localhost:8443
 1. Use the triplet (default/admin/OS_PASSWORD) to login
 
 ### Recovering from crashed services
 
-Due to `deployerincloud-lite` running with a minimal RAM profile, you may find that services on your controller get killed by the kernel OOM-killer if running for a long time.  You can restart them with something like:
+Due to `deployerincloud-lite` running with a minimal RAM profile, you
+may find that services on your controller get killed by the kernel
+OOM-killer if running for a long time.  You can restart them with
+something like:
 
     cd ~/scratch/ansible/next/hos/ansible
     ansible-playbook -i hosts/verb_hosts keystone-start.yml
 
-However, if `mysqld` crashed, it might be trickier to recover.  In this case, do:
+However, if `mysqld` crashed, it might be trickier to recover.  In
+this case, do:
 
     cd ~/scratch/ansible/next/hos/ansible
     ansible-playbook -i hosts/verb_hosts percona-bootstrap.yml
 
-and carefully follow the instructions.  Usually this translates to needing to do:
+and carefully follow the instructions.  Usually this translates to
+needing to do:
 
     sudo service mysql stop
     sudo /etc/init.d/mysql bootstrap-pxc
@@ -316,11 +402,14 @@ are all running, since without them nothing else will work:
         keystone-start.yml
 
 You can see the full ordered list of services in
-`~/scratch/ansible/next/hos/ansible/ardana-start.yml` which is dynamically
-generated from `ardana-start.yml.j2` in the `ardana-ansible` repo.
+`~/scratch/ansible/next/hos/ansible/ardana-start.yml` which is
+dynamically generated from `ardana-start.yml.j2` in the
+`ardana-ansible` repo.
 
 ---
 
 ## Additional Documentation Sources
 
-[Possibly out-dated astack.sh docs](http://docs.suse.provo.cloud/ardana-dev-tools/doc/build/html/hp/prerelease/newton/) carried over from HPE, but not maintained recently.
+[Possibly out-dated astack.sh
+docs](http://docs.suse.provo.cloud/ardana-dev-tools/doc/build/html/hp/prerelease/newton/)
+carried over from HPE, but not maintained recently.
