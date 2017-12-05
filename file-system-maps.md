@@ -148,7 +148,8 @@ These all live under `~/.cache-ardana/`:
             description of deployed cloud's configuration
 *   `ardana-ci/` - cloud definitions used for DevEnv/CI virtual clouds - _**NOT PART OF PRODUCT INSTALL**_
 *   `scratch/` - staging area used by the deployment management tooling,
-    created by `roles/git-operations/tasks/_assemble-working-directory.yml`
+    created from err, scratch, by `roles/git-operations/tasks/_assemble-working-directory.yml`
+    every time `ready-deployment.yml` is run.  **Not** tracked in git!
     *   `ansible/` - staging area for the `ansible` branch content
         *   `last/` - previous version of the configuration
         *   `next/` - "rendered" version of current (not next?!) version of the configuration
