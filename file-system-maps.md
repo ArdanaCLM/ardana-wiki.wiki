@@ -132,8 +132,11 @@ These all live under `~/.cache-ardana/`:
     Has 4 primary branches, `ardana`, `site` based on `ardana`, `cp-persistent`, `ansible`
     *   `examples` - example cloud definition templates that can be used by customer
     *   `ardana/` - product deployment code & configuration
-        * `services/` - definition of the services that can be used in the Ardana cloud
-        * `ansible/` - ansible code used to manage the Ardana cloud
+        *   `services/` - definition of the services that can be used in the Ardana cloud
+        *   **`ansible/` - Ansible code used during installation
+            to set up the deployer.**  N.B. not all of this Ansible code is
+            actually *run* during installation - much of it is simply copied to
+            `~/scratch` (see below).
     *   `ardana-extensions/` - 3rd party extensions that are available to use when deploying a Ardana cloud
     *   `my_cloud/` - for a DevEnv/CI run this will be a copy of the corresponding `$CLOUD` under `~/ardana-ci/`
         *   `definition/` - directory initialised by operation defining cloud, which can be freeform YAML
