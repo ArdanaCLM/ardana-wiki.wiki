@@ -40,15 +40,16 @@ have 3 mandatory git repos, and maybe also 3 optional extras.
             module which the playbooks use to install venvs
         *   `roles/`
             *   `deployer/`
-                *   `templates/ardana-init.bash.j2` - the template for
-                    the bash script which is (with the traditional
-                    build/deployment model used by HLM) injected into
-                    the product release .iso and run by the customer
-                    at the beginning of the install to unpack things
-                    and start setting up the deployer node.  The
-                    injection is done by
+                *   [`templates/ardana-init.bash.j2`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/roles/deployer/templates/ardana-init.bash.j2) -
+                    the template for the bash script which is (with
+                    the traditional build/deployment model used by
+                    HLM) injected into the product release .iso and
+                    run by the customer at the beginning of the
+                    install to unpack things and start setting up the
+                    deployer node.  [The injection is done by
                     `tasks/_create_deployer_tarball.yml` in this same
-                    `deployer` ansible role.
+                    `deployer` ansible
+                    role.](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/roles/deployer/tasks/_create_deployer_tarball.yml#L70)
     *   `scratch-*/` (e.g. `scratch-master/`; the name
         comes from the `defaultbranch` config value in `.gitreview` at
         the top of this repo) - contains all the build artifacts
@@ -119,17 +120,22 @@ These all live under `~/.cache-ardana/`:
 
 ### `/home/$ARDANAUSER`
 
-(typically `/home/stack`, or `/home/ardanauser` in CI runs)
+This is typically `/home/stack`, or `/home/ardanauser` in CI runs -
+should be flexible since playbooks set
+
+    ardanauser : "{{ ansible_env['USER'] }}"
 
 *   `*.osrc` - files generated during deployment which can be `source`d to set OpenStack
     credentials (`OS_AUTH_URL` etc.)
 *   `.ansible.cfg` - ansible config file
 *   `.ansible/ansible.log` - log file for ansible run on this node
     (set by `.ansible.cfg`)
-*   `openstack/` - git repo which tracks the entire configuration
-    (and history thereof) of the deployed cloud's
-    configuration. Meant to be altered by the customer (cloud operator).
-    Has 4 primary branches, `ardana`, `site` based on `ardana`, `cp-persistent`, `ansible`
+*   `openstack/` - git repo which tracks the entire configuration (and
+    history thereof) of the deployed cloud's configuration. Meant to
+    be altered by the customer (cloud operator).  Created by
+    `git-00-initialise.yml` which is called from `ardana-init.bash`
+    (see above).  Has 4 primary branches: `ardana`, `site` based on
+    `ardana`, `cp-persistent`, and `ansible`.
     *   `examples` - example cloud definition templates that can be used by customer
     *   `ardana/` - product deployment code & configuration
         *   `services/` - definition of the services that can be used in the Ardana cloud
@@ -139,7 +145,9 @@ These all live under `~/.cache-ardana/`:
             `~/scratch` (see below).
     *   `ardana-extensions/` - 3rd party extensions that are available to use when deploying a Ardana cloud
     *   `my_cloud/` - for a DevEnv/CI run this will be a copy of the corresponding `$CLOUD` under `~/ardana-ci/`
-        *   `definition/` - directory initialised by operation defining cloud, which can be freeform YAML
+        *   `definition/` - contains the data for the input model.  It
+            is the directory where you copy an example model (see HOS5.0 PDF doc
+            page 272).
             *   `cloudConfig.yml` - high-level cloud settings, e.g. naming, auditing, dns & ntp config
             *   `data` - possibly structured YAML describing the cloud
         *   `html/` - generated static web pages showing more user-friendly
@@ -147,9 +155,11 @@ These all live under `~/.cache-ardana/`:
         *   `info/` - generated YAML showing more user-friendly
             description of deployed cloud's configuration
 *   `ardana-ci/` - cloud definitions used for DevEnv/CI virtual clouds - _**NOT PART OF PRODUCT INSTALL**_
-*   `scratch/` - staging area used by the deployment management tooling,
-    created from err, scratch, by `roles/git-operations/tasks/_assemble-working-directory.yml`
-    every time `ready-deployment.yml` is run.  **Not** tracked in git!
+*   `scratch/` - staging area used by the deployment management
+    tooling, created from err... scratch, by
+    `roles/git-operations/tasks/_assemble-working-directory.yml` every
+    time `ready-deployment.yml` is run.  **Not** tracked in git, and
+    **not** supposed to be edited manually!
     *   `ansible/` - staging area for the `ansible` branch content
         *   `last/` - previous version of the configuration
         *   `next/` - "rendered" version of current (not next?!) version of the configuration
