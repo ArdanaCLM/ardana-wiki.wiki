@@ -7,6 +7,7 @@ started](getting-started) guide.
 
 *   [The host filesystem](#the-host-filesystem)
     *   [Directory containing git repos](#directory-containing-git-repos)
+        *    [`ardana-dev-tools`](#ardana-dev-tools)
     *   [Cached artifacts used by build](#cached-artifacts-used-by-build)
 *   [The deployer node](#the-deployer-node)
     *   [`/home/$ARDANAUSER`](#homeardanauser)
@@ -21,95 +22,113 @@ started](getting-started) guide.
 
 This section details the contents of `$git`, i.e. whichever directory
 you choose to clone the Ardana-Bootstrap git repos into.  It should
-have 3 mandatory git repos, and maybe also 3 optional extras.
+contain a minimum of three git repos which are required, and maybe
+also three or more optional extras.
 
-*   [`ardana-dev-tools`](https://github.com/ArdanaCLM/ardana-dev-tools) -
-    the main control repo where all the action starts
-    *   [`README.md`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/README.md) - helpful but somewhat out-of-date primer guide
-    *   [`doc/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/doc) - useful docs, again potentially somewhat out-of-date
-    *   [`bin/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/bin) - deployment scripts; highlights include:
-        *   [`astack.sh`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/astack.sh) - the main deployment script
-        *   [`cleanup-slave`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/cleanup-slave) - script to destroy Vagrant VMs and clean up
-        *   [`build-venv.sh`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/build-venv.sh) - build venvs
-        *   [`update-venv.sh`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/update-venv.sh) - (re)build one or more venvs and upload
-            to the deployer; is a wrapper around `build-venv.sh`
-        *   [`update-ansible.sh`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/update-ansible.sh) - propagate changes in an ansible repo to the deployer
-        *   [`deployer/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/bin/deployer) - scripts to be run on the deployer
-            *   [`run-in-scratch.sh`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/deployer/run-in-scratch.sh) - run a playbook
-        *   [`build-hlinux-artifacts`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/build-hlinux-artifacts) -
-            retrieves OS installation ISOs for hlinux/RHEL/SLES,
-            Octavia amphora (VM image containing HAproxy); builds
-            Vagrant boxes and hLinux `.ova`; stores in
-            `~/.cache-ardana/master/images` (where `master` comes from
-            the `defaultbranch` config value in
-            [`.gitreview`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/.gitreview)
-            at the top of this repo)
-    *   [`ansible/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/ansible) - all the ansible playbooks for bootstrapping deployment
-        *   [`dev-env-install.yml`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/dev-env-install.yml) - set up host system environment
-        *   [`get-ansible-sources.yml`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/get-ansible-sources.yml) and [`get-venv-sources.yml`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/get-venv-sources.yml) -
-            clone/refresh git repos for sources into
-            `~/.cache-ardana` directory (see below)
-        *   [`venv-build.yml`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/venv-build.yml) - playbook to build venvs
-        *   [`library_python/packager/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/ansible/library_python/packager) - defines the `install_package`
-            module which the playbooks use to install venvs
-        *   [`roles/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/ansible/roles)
-            *   [`deployer/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/ansible/roles/deployer)
-                *   [`templates/ardana-init.bash.j2`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/roles/deployer/templates/ardana-init.bash.j2) -
-                    the template for the bash script which is (with
-                    the traditional build/deployment model used by
-                    HLM) injected into the product release .iso and
-                    run by the customer at the beginning of the
-                    install to unpack things and start setting up the
-                    deployer node.  [The injection is done by
-                    `tasks/_create_deployer_tarball.yml` in this same
-                    `deployer` ansible
-                    role.](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/roles/deployer/tasks/_create_deployer_tarball.yml#L70)
-    *   `scratch-*/` (e.g. `scratch-master/`; the name comes from the
-        `defaultbranch` config value in
+#### [`ardana-dev-tools`](https://github.com/ArdanaCLM/ardana-dev-tools)
+
+This is the main control repo where all the action starts
+
+*   [`README.md`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/README.md) - helpful but somewhat out-of-date primer guide
+*   [`doc/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/doc) - useful docs, again potentially somewhat out-of-date
+*   [`bin/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/bin) - deployment scripts; highlights include:
+    *   [`astack.sh`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/astack.sh) - the main deployment script
+    *   [`cleanup-slave`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/cleanup-slave) - script to destroy Vagrant VMs and clean up
+    *   [`build-venv.sh`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/build-venv.sh) - build venvs
+    *   [`update-venv.sh`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/update-venv.sh) - (re)build one or more venvs and upload
+        to the deployer; is a wrapper around `build-venv.sh`
+    *   [`update-ansible.sh`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/update-ansible.sh) - propagate changes in an ansible repo to the deployer
+    *   [`deployer/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/bin/deployer) - scripts to be run on the deployer
+        *   [`run-in-scratch.sh`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/deployer/run-in-scratch.sh) - run a playbook
+    *   [`build-hlinux-artifacts`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/build-hlinux-artifacts) -
+        retrieves OS installation ISOs for hlinux/RHEL/SLES,
+        Octavia amphora (VM image containing HAproxy); builds
+        Vagrant boxes and hLinux `.ova`; stores in
+        `~/.cache-ardana/master/images` (where `master` comes from
+        the `defaultbranch` config value in
         [`.gitreview`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/.gitreview)
-        at the top of this repo) - contains all the build artifacts.
-        Dynamically generated at build-time - not in git!
-        *   `boxes/` - the Vagrant boxes
-        *   `*.tgz` - the venvs
-        *   `deployer_build/` - used to construct the product tarball
-        *   `deployer_output/` - where the product tarball gets created
-        *   `input-model/ardana-input-model` - ***export*** of the `ardana-input-model` git repo, created from either local `ardana-input-model` clone alongside `ardana-dev-tools` or automatically clone created from [`ansible/roles/product-ardana/defaults/deployer.yml`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/roles/product-ardana/defaults/deployer.yml#L148); the local version should exist in these bootstrap environments.
-            *   `2.0/ardana-ci/$cloudtype/data/`
-                *   `servers.yml` defines servers for this cloud
-                *   `control_plane.yml` and lots of other interesting
-                    files defining this cloud's properties
-    *   [`ardana-vagrant-models/${cloudtype}-vagrant/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/ardana-vagrant-models/)
-        *   [`Vagrantfile`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ardana-vagrant-models/deployerincloud-lite-vagrant/Vagrantfile) - defines the Vagrant environment for `$cloudtype`.
-            `cd` to this directory in order to execute `vagrant` commands.
-        *   `astack-ssh-config` - `ssh` config file which can be
-            used via `ssh -F` to connect to Vagrant VMs more
-            quickly than `vagrant ssh`; also will have correct user account
-            even if you haven't set the appropriate env vars.
-    *   [`build-vagrant/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/build-vagrant) - a lightweight Vagrant environment that sets
-        up `build-hlinux` and `build-sles` VMs which are used when
-        building venvs
-    *   [`lib/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/lib)
-        *   [`ardana_vagrant_helper.rb`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/lib/ardana_vagrant_helper.rb) - library which does most of the
-            heavy lifting in defining the effect of the above `Vagrantfile`
-    *   `images/` - Vagrant box metadata
-    *   `logs/`
-        *   `configProcessor/` - logs generated by the config processor
-        *   `image-build/` - logs generated by the packer command
-            when building vagrant box images
-        *   `vagrant/` - logs generated by different vagrant based operations
-            *   `build-vagrant-vagrant-up.log` covers the bring-up
-                and provisioning of the build VMs
-            *   `cloud-vagrant-up.log` covers the bring up and
-                provisioning of the cloud VMs
-            *   `astack-ssh-config.log` covers the generation of
-                the `astack-ssh-config` file, see below.
-        *   `venv/` - logs associated with the building of the
-            venvs for the different platforms.
-*   `ardana-input-model/2.0` - provides example and CI templates for standard ways to
-    deploy the cloud; defines servers, networks, storage, services, etc.
-    *   `examples` - example configs which ship with the product
-    *   `ardana-ci` - configs used for testing via CI / development
-*   `logging-ansible` (optional)
+        at the top of this repo)
+*   [`ansible/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/ansible) - all the ansible playbooks for bootstrapping deployment
+    *   [`dev-env-install.yml`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/dev-env-install.yml) - set up host system environment
+    *   [`get-ansible-sources.yml`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/get-ansible-sources.yml) and [`get-venv-sources.yml`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/get-venv-sources.yml) -
+        clone/refresh git repos for sources into
+        `~/.cache-ardana` directory (see below)
+    *   [`venv-build.yml`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/venv-build.yml) - playbook to build venvs
+    *   [`library_python/packager/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/ansible/library_python/packager) - defines the `install_package`
+        module which the playbooks use to install venvs
+    *   [`roles/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/ansible/roles)
+        *   [`deployer/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/ansible/roles/deployer)
+            *   [`templates/ardana-init.bash.j2`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/roles/deployer/templates/ardana-init.bash.j2) -
+                the template for the bash script which is (with
+                the traditional build/deployment model used by
+                HLM) injected into the product release .iso and
+                run by the customer at the beginning of the
+                install to unpack things and start setting up the
+                deployer node.  [The injection is done by
+                `tasks/_create_deployer_tarball.yml` in this same
+                `deployer` ansible
+                role.](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/roles/deployer/tasks/_create_deployer_tarball.yml#L70)
+*   `scratch-*/` (e.g. `scratch-master/`; the name comes from the
+    `defaultbranch` config value in
+    [`.gitreview`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/.gitreview)
+    at the top of this repo) - contains all the build artifacts.
+    Dynamically generated at build-time - not in git!
+    *   `boxes/` - the Vagrant boxes
+    *   `*.tgz` - the venvs
+    *   `deployer_build/` - used to construct the product tarball
+    *   `deployer_output/` - where the product tarball gets created
+    *   `input-model/ardana-input-model` - ***export*** of the `ardana-input-model` git repo, created from either local `ardana-input-model` clone alongside `ardana-dev-tools` or automatically clone created from [`ansible/roles/product-ardana/defaults/deployer.yml`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ansible/roles/product-ardana/defaults/deployer.yml#L148); the local version should exist in these bootstrap environments.
+        *   `2.0/ardana-ci/$cloudtype/data/`
+            *   `servers.yml` defines servers for this cloud
+            *   `control_plane.yml` and lots of other interesting
+                files defining this cloud's properties
+*   [`ardana-vagrant-models/${cloudtype}-vagrant/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/ardana-vagrant-models/)
+    *   [`Vagrantfile`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/ardana-vagrant-models/deployerincloud-lite-vagrant/Vagrantfile) - defines the Vagrant environment for `$cloudtype`.
+        `cd` to this directory in order to execute `vagrant` commands.
+    *   `astack-ssh-config` - `ssh` config file which can be
+        used via `ssh -F` to connect to Vagrant VMs more
+        quickly than `vagrant ssh`; also will have correct user account
+        even if you haven't set the appropriate env vars.
+*   [`build-vagrant/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/build-vagrant) - a lightweight Vagrant environment that sets
+    up `build-hlinux` and `build-sles` VMs which are used when
+    building venvs
+*   [`lib/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/lib)
+    *   [`ardana_vagrant_helper.rb`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/lib/ardana_vagrant_helper.rb) - library which does most of the
+        heavy lifting in defining the effect of the above `Vagrantfile`
+*   `images/` - Vagrant box metadata
+*   `logs/`
+    *   `configProcessor/` - logs generated by the config processor
+    *   `image-build/` - logs generated by the packer command
+        when building vagrant box images
+    *   `vagrant/` - logs generated by different vagrant based operations
+        *   `build-vagrant-vagrant-up.log` covers the bring-up
+            and provisioning of the build VMs
+        *   `cloud-vagrant-up.log` covers the bring up and
+            provisioning of the cloud VMs
+        *   `astack-ssh-config.log` covers the generation of
+            the `astack-ssh-config` file, see below.
+    *   `venv/` - logs associated with the building of the
+        venvs for the different platforms.
+
+#### Repositories required during deployment from `astack.sh`
+
+When deploying from git via
+[`astack.sh`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/astack.sh),
+you need to check out the following:
+
+*   `ardana-input-model/`
+    *   `2.0/` - provides example and CI templates for standard ways to
+        deploy the cloud; defines servers, networks, storage, services, etc.
+        *   `examples/` - example configs which ship with the product
+        *   `ardana-ci/` - configs used for testing via CI / development
+*   `logging-ansible`
+
+#### Other repositories
+
+Other Ardana repositories can be cloned to the same directory which
+contains `ardana-dev-tools`.  They are listed here, together with the
+most interesting highlights of their contents.
+
 *   `osconfig-ansible` (optional)
     *   `_osconfig-base.yml` - amongst other things, calls
         `ardana-ansible/roles/package-consumer/tasks/install.yml`
