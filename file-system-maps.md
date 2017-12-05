@@ -5,13 +5,13 @@ started](getting-started) guide.
 
 ## Table of contents
 
-*   [The host filesystem](#the_host_filesystem)
-    *   [Directory containing git repos](#directory_containing_git_repos)
-    *   [Cached artifacts used by build](#cached_artifacts_used_by_build)
-*   [The deployer node](#the_deployer_node)
-    *   [`/home/$ARDANAUSER`](#`/home/$ardanauser`)
-    *   [`/opt`](#`/opt`)
-*   [Cloud nodes](#cloud_nodes)
+*   [The host filesystem](#the-host-filesystem)
+    *   [Directory containing git repos](#directory-containing-git-repos)
+    *   [Cached artifacts used by build](#cached-artifacts-used-by-build)
+*   [The deployer node](#the-deployer-node)
+    *   [`/home/$ARDANAUSER`](#homeardanauser)
+    *   [`/opt`](#opt)
+*   [Cloud nodes](#cloud-nodes)
 
 ## The host filesystem
 
