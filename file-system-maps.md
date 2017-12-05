@@ -55,7 +55,7 @@ have 3 mandatory git repos, and maybe also 3 optional extras.
         *   `deployer_build/` - used to construct the product tarball
         *   `deployer_output/` - where the product tarball gets created
         *   `input-model/ardana-input-model` - ***export*** of the `ardana-input-model` git repo, created from either local `ardana-input-model` clone alongside `ardana-dev-tools` or automatically clone created from [`ardana-dev-tools/blob/bootstrap/ocata/ansible/roles/product-ardana/defaults/deployer.yml`](https://gitlab.suse.de/Ardana-Bootstrap/ardana-dev-tools/blob/bootstrap/ocata/ansible/roles/product-ardana/defaults/deployer.yml#L145); the local version should exist in these bootstrap environments.
-            *   `2.0/hp-ci/$cloudtype/data/`
+            *   `2.0/ardana-ci/$cloudtype/data/`
                 *   `servers.yml` defines servers for this cloud
                 *   `control_plane.yml` and lots of other interesting
                     files defining this cloud's properties
@@ -89,7 +89,7 @@ have 3 mandatory git repos, and maybe also 3 optional extras.
 *   `ardana-input-model/2.0` - provides example and CI templates for standard ways to
     deploy the cloud; defines servers, networks, storage, services, etc.
     *   `examples` - example configs which ship with the product
-    *   `hp-ci` - configs used for testing via CI / development
+    *   `ardana-ci` - configs used for testing via CI / development
 *   `logging-ansible` (optional)
 *   `osconfig-ansible` (optional)
     *   `_osconfig-base.yml` - amongst other things, calls
@@ -133,7 +133,7 @@ These all live under `~/.cache-ardana/`:
         * `services/` - definition of the services that can be used in the Ardana cloud
         * `ansible/` - ansible code used to manage the Ardana cloud
     *   `ardana-extensions/` - 3rd party extensions that are available to use when deploying a Ardana cloud
-    *   `my_cloud/` - for a DevEnv/CI run this will be a copy of the corresponding `$CLOUD` under `~/hp-ci/`
+    *   `my_cloud/` - for a DevEnv/CI run this will be a copy of the corresponding `$CLOUD` under `~/ardana-ci/`
         *   `definition/` - directory initialised by operation defining cloud, which can be freeform YAML
             *   `cloudConfig.yml` - high-level cloud settings, e.g. naming, auditing, dns & ntp config
             *   `data` - possibly structured YAML describing the cloud
@@ -141,7 +141,7 @@ These all live under `~/.cache-ardana/`:
             view of deployed cloud's configuration
         *   `info/` - generated YAML showing more user-friendly
             description of deployed cloud's configuration
-*   `hp-ci/` - cloud definitions used for DevEnv/CI virtual clouds - _**NOT PART OF PRODUCT INSTALL**_
+*   `ardana-ci/` - cloud definitions used for DevEnv/CI virtual clouds - _**NOT PART OF PRODUCT INSTALL**_
 *   `scratch/` - staging area used by the deployment management tooling
     *   `ansible/` - staging area for the `ansible` branch content
         *   `last/` - previous version of the configuration
