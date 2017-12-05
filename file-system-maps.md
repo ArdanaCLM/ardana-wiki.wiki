@@ -3,7 +3,19 @@ important directory trees and locating where the most important stuff
 can be found when deploying Ardana via the [getting
 started](getting-started) guide.
 
-## The host filesystem (e.g. when deploying Ardana virtualised)
+## Table of contents
+
+*   [The host filesystem](#the_host_filesystem)
+    *   [Directory containing git repos](#directory_containing_git_repos)
+    *   [Cached artifacts used by build](#cached_artifacts_used_by_build)
+*   [The deployer node](#the_deployer_node)
+    *   [`/home/$ARDANAUSER`](#`/home/$ardanauser`)
+    *   [`/opt`](#`/opt`)
+*   [Cloud nodes](#cloud_nodes)
+
+## The host filesystem
+
+(e.g. when deploying Ardana virtualised)
 
 ### Directory containing git repos
 
