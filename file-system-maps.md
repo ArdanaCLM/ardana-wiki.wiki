@@ -183,9 +183,9 @@ These all live under `~/.cache-ardana/`:
 
 ### `/opt`
 
-*   `/opt/ardana`
-    *   stuff installed from our rpms - no equivalent in HLM
-    *   TODO: will this break a load of expectations in playbooks?
+*   `/opt/ardana` - not used!
+    *   For a short time, our new rpms were installing here, but
+        we scrapped that idea in favour of `/usr/share/ardana`
 *   `/opt/ardana_packager` rebranded from `/opt/hlm_packager` (PACKAGE_CONSTANTS.REPO_DIR)
     *   `/opt/ardana_packager/ardana` rebranded from `/opt/hlm_packager/hlm`
         *   in HLM, contains things like OS ISOs and repos
