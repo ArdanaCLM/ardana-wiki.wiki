@@ -1,5 +1,6 @@
 # Getting started with Ardana
 
+* [Scope](#scope)
 * [The basic checklist for getting started](#user-content-the-basic-checklist-for-getting-started)
 * [Useful Links](#user-content-useful-links)
 * [Known Issues](#user-content-known-issues)
@@ -27,6 +28,19 @@
   * [Find Horizon URL](#user-content-find-horizon-url)
   * [Recovering from crashed services](#user-content-recovering-from-crashed-services)
 * [Additional Documentation Sources](#user-content-additional-documentation-sources)
+
+## Scope
+
+This document provides a quickstart guide for deploying Ardana using
+the "legacy" installation mechanism which works very similar to how it
+worked with HLM/HOS.  It's a rapidly moving target, so if you find
+errors or omissions here, please fix them!
+
+([We are also developing a "SUSE-ified" installation
+mechanism](https://suse-jira.dyndns.org/secure/RapidBoard.jspa?rapidView=1164)
+based on [rpms built in IBS (the Internal Build
+Service)](https://build.suse.de/project/show/Devel:Cloud:8), but that
+is an even more rapidly moving target.)
 
 ## The basic checklist for getting started
 
@@ -146,7 +160,7 @@ NOTE: You may need to retrieve the _**helion**_ cert from the
 deployer, and install it on the system where you are running your web
 browser, similarly to the documented Debian/Ubuntu instructions [here
 in the
-README.md](https://gerrit.suse.provo.cloud/ardana/ardana-dev-tools/blob/bootstrap/ocata/README.md#L495)
+README.md](https://gerrit.suse.provo.cloud/ardana/ardana-dev-tools/blob/bootstrap/ocata/README.md#L495).
 
 ### Creating a different cloud
 
