@@ -44,13 +44,13 @@ is an even more rapidly moving target.)
 
 ## The basic checklist for getting started
 
-* Need an openSUSE Leap 42.2 or Ubuntu Xenial system
+* Need an openSUSE Leap 42.2/2 or Ubuntu Trusty/Xenial system
 * Need passwordless sudo setup for your account on your test system.
 * Need git installed.
 * Need to install SUSE certificates if you want to resolve the git SSL warning.
 * Need ansible installed.
 * Need network access to both gerrit.suse.provo.cloud and Provo site.
-* Need your SSH keys setup in your gerrit account.
+* Need your SSH keys and a username setup in your gerrit account.
 * Patience during the initial runs that download large files.
 
 ## Useful Links
@@ -276,13 +276,13 @@ specified cloud, i.e. the following phases:
           * Deletes itself and the other artifacts from the unpacking
   * Cloud Configure
       * NOTE: This phase can be skipped on subsequent runs using the `--no-config` option to `astack.sh`
-      * Copies specified cloud model from `ardana-input-model/2.0/hp-ci` to `~/helion/my_cloud/definition` on deployer and commits it into the `~/helion` git repo.
-      * Configures the specified cloud by running the `config-processor-run.yml` playbook from the `~/helion/hos/ansible` directory on the deployer to compile the specified cloud definition
-      * Sets up deployment scratch area by running the `ready-deployment.yml` playbook from the `~/helion/hos/ansible` directory on the deployer to construct `~/scratch/ansible/next/hos/ansible`.
-          * The scratch area consists of the ansible sources found under `~/helion/hos/ansible` and the configuration processor generated `hosts/verb_hosts` file and  `host_vars` and `group_vars` hierarchies.
+      * Copies specified cloud model from `ardana-input-model/2.0/hp-ci` to `~/helion/my_cloud/definition` on deployer and commits it into the `~/openstack` git repo.
+      * Configures the specified cloud by running the `config-processor-run.yml` playbook from the `~/openstack/ardana/ansible` directory on the deployer to compile the specified cloud definition
+      * Sets up deployment scratch area by running the `ready-deployment.yml` playbook from the `~/openstack/ardana/ansible` directory on the deployer to construct `~/scratch/ansible/next/ardana/ansible`.
+          * The scratch area consists of the ansible sources found under `~/openstack/ardana/ansible` and the configuration processor generated `hosts/verb_hosts` file and  `host_vars` and `group_vars` hierarchies.
   * Cloud Deploy
       * NOTE: This phase can be skipped on subsequent runs using the `--no-site` option to `astack.sh`
-      * Runs the `site.yml` playbook from the `~/scratch/ansible/next/hos/ansible` area to deploy the specified cloud.
+      * Runs the `site.yml` playbook from the `~/scratch/ansible/next/ardana/ansible` area to deploy the specified cloud.
 
 ---
 
@@ -295,11 +295,11 @@ Additionally Vagrant is used to bring up the build VMs used to build venvs.
 
 ### Anatomy of a HOS Vagrant Model
 
-The `Vagrantfile` in a HOS Vagrant Model is based around leveraging
+The `Vagrantfile` in a Ardana Vagrant Model directory is based around leveraging
 the `ardana-dev-tools/lib/ardana_vagrant_helper.rb` ruby library to do
-the action definition of the `Vagrantfile` content, based upon the
+the actual definition of the `Vagrantfile` content, based upon the
 `servers.yml` file specified in the
-`ardana-input-model/2.0/hp-cp/${cloud}/data` directory. The
+`ardana-input-model/2.0/ardana-ci/${cloud}/data` directory. The
 _**roles**_ assigned to the servers in that file are used to determine
 the memory, CPU and disk setup of the VMs created by Vagrant, as per
 the hash tables near the top of the `ardana_vagrant_helper.rb`
@@ -319,7 +319,7 @@ Logs for various vagrant operations can be found under
 
 Once a cloud has been deployed, a file called `astack-ssh-config` will
 be created in the
-`ardana-dev-tools/hos-vagrant-models/${cloud}-vagrant` which contains
+`ardana-dev-tools/ardana-vagrant-models/${cloud}-vagrant` which contains
 all the relevant SSH config settings extracted from Vagrant. This is
 done for 2 reasons:
 
@@ -328,7 +328,7 @@ done for 2 reasons:
 
 So with the default setup, you can access the **deployer** node with:
 
-    ssh -F /home/ardana/ardana-dev-tools/hos-vagrant-models/deployerincloud-lite-vagrant/astack-ssh-config ccn-0001`
+    ssh -F /home/ardana/ardana-dev-tools/ardana-vagrant-models/deployerincloud-lite-vagrant/astack-ssh-config ccn-0001`
 
 Compute nodes are **cpn-0001** and **cpn-0002** in this setup.
 
@@ -339,7 +339,7 @@ Compute nodes are **cpn-0001** and **cpn-0002** in this setup.
 When you run `astack.sh`, and either specify a cloud, or use the
 default one, which should be `deployerincloud-lite` for the Bootstrap
 work, this means you will use the Vagrant "model" as specified in the
-`ardana-dev-tools/hos-vagrant-models/${cloud}-vagrant` directory.
+`ardana-dev-tools/ardana-vagrant-models/${cloud}-vagrant` directory.
 
 ### Updating ansible source in a deployed developer cloud
 
@@ -348,7 +348,7 @@ sources in a deployed developer cloud, and can be used as followed:
 
 1. Update your ansible sources appropriately, e.g. clone & edit
    appropriate sources repo such as `nova-ansible`.
-1. Change to the `ardana-dev-tools/hos-vagrant-models/${cloud}-vagrant` directory
+1. Change to the `ardana-dev-tools/ardana-vagrant-models/${cloud}-vagrant` directory
 1. Run `../../bin/update-ansible.sh ${ansible_repo_name}`
    * If you want to run a specific playbook to deploy the updating the
      ansible sources, you can specify it on the end of the command line,
@@ -360,7 +360,7 @@ A utility script has been provided to allow you to update a venv in a
 deployed developer cloud, and can be used as followed:
 
 1. Update your venv sources appropriately, e.g. clone & edit appropriate sources repos
-1. Change to the `ardana-dev-tools/hos-vagrant-models/${cloud}-vagrant` directory
+1. Change to the `ardana-dev-tools/ardana-vagrant-models/${cloud}-vagrant` directory
 1. Run `../../bin/update-venv.sh ${venv}`
    * If you want to run a specific playbook to deploy the updated
      venv, you can specify it on the end of the command line,
@@ -387,13 +387,13 @@ may find that services on your controller get killed by the kernel
 OOM-killer if running for a long time.  You can restart them with
 something like:
 
-    cd ~/scratch/ansible/next/hos/ansible
+    cd ~/scratch/ansible/next/ardana/ansible
     ansible-playbook -i hosts/verb_hosts keystone-start.yml
 
 However, if `mysqld` crashed, it might be trickier to recover.  In
 this case, do:
 
-    cd ~/scratch/ansible/next/hos/ansible
+    cd ~/scratch/ansible/next/ardana/ansible
     ansible-playbook -i hosts/verb_hosts percona-bootstrap.yml
 
 and carefully follow the instructions.  Usually this translates to
@@ -402,7 +402,7 @@ needing to do:
     sudo service mysql stop
     sudo /etc/init.d/mysql bootstrap-pxc
     sudo service mysql restart
-    cd ~/scratch/ansible/next/hos/ansible
+    cd ~/scratch/ansible/next/ardana/ansible
     ansible-playbook -i hosts/verb_hosts percona-start.yml
 
 You should also ensure that
@@ -415,7 +415,7 @@ and
 [`keystone`](https://git.suse.provo.cloud/cgit/ardana/keystone-ansible/tree/keystone-start.yml?h=hp/opensource)
 are all running, since without them nothing else will work:
 
-    cd ~/scratch/ansible/next/hos/ansible
+    cd ~/scratch/ansible/next/ardana/ansible
     ansible-playbook -i hosts/verb_hosts \
         rabbitmq-start.yml \
         FND-CLU-start.yml \
@@ -423,14 +423,15 @@ are all running, since without them nothing else will work:
         keystone-start.yml
 
 You can see the full ordered list of services in
-`~/scratch/ansible/next/hos/ansible/ardana-start.yml` which is
+`~/scratch/ansible/next/ardana/ansible/ardana-start.yml` which is
 dynamically generated from `ardana-start.yml.j2` in the
 `ardana-ansible` repo.
 
 ---
 
 ## Additional Documentation Sources
-
+[ardana-dev-tools/README.md](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/README.md)
 [Possibly out-dated astack.sh
 docs](http://docs.suse.provo.cloud/ardana-dev-tools/doc/build/html/)
 - not maintained recently.
+[Helion OpenStack 5.0 Docs](https://docs.hpcloud.com/hos-5.x/) - Ardana predecessor
