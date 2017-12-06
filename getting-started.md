@@ -70,24 +70,13 @@ served by the ardana group, to your local system:
 
 * [ardana/ardana-dev-tools.git](https://gerrit.suse.provo.cloud/ardana/ardana-dev-tools.git)
 * [ardana/ardana-input-model.git](https://gerrit.suse.provo.cloud/ardana/ardana-input-model)
-* [ardana/logging-ansible.git](https://gerrit.suse.provo.cloud/ardana/logging-ansible)
 
-These 3 git repos contain the necessary changes to allow you to run
+These git repos contain the necessary changes to allow you to run
 the `astack.sh` command to create a `deployerincloud-lite` model based
-cloud.
+cloud. It is a good idea to clone the ardana-input-model.git repo as
+that speeds up vagrant commands such as `vagrant status` or `vagrant ssh`.
 
-**NOTE: The ardana-input-model.git repo must be cloned at the same level as the ardana-dev-tools.git repo.**
-
-### Clone the other repos
-
-If you see issues with being prompted for passwords when
-`astack.sh`-driven tooling attempts to clone or update repos, this can
-be avoided by cloning the remaining repos in the same directory as
-`ardana-dev-tools`:
-
-* [ardana/ardana-ansible.git](https://gerrit.suse.provo.cloud/ardana/ardana-ansible)
-* [ardana/osconfig-ansible.git](https://gerrit.suse.provo.cloud/ardana/osconfig-ansible)
-* [ardana/nova-ansible.git](https://gerrit.suse.provo.cloud/ardana/nova-ansible)
+**NOTE: Additional local clones of Ardana repos must be cloned at the same level as the ardana-dev-tools.git repo.**
 
 ## Setting up your environment
 
@@ -97,11 +86,9 @@ to fine tune your workflow.
 
 ### Specifying the site from which to retrieve artifacts and git repos
 
-The boostrap branch should default to using the provo site, but if
-desired you can specify it explicitly, or specify default if you need
-to point at the older HOS default site.
-
-For completeness you may want to use the following:
+Currently we only have one site, `provo` defined, and it is the default,
+so you don't need to set a site. However for completeness you may want
+to use the following:
 
     export ARDANA_SITE=provo
 
@@ -125,6 +112,9 @@ NOTE: If you have previously built your vagrant plugins with Vagrant
 `~/.vagrant.d` or just delete the directory entirely if you have no
 local state you wish to maintain.
 
+NOTE: Version 1.9.8 can be used but seems to have issues with RHEL
+computes if you enable them.
+
 ### May need to workaround locale issues
 
 @jsuchome reported that `astack.sh` may not be happy with some locales
@@ -137,12 +127,29 @@ this, e.g.
 
 Run this script:
 
-    % ardana-dev-tools/bin/astack.sh
+    % ardana-dev-tools/bin/astack.sh deployerincloud-lite
 
 This will create a three node cloud:
 
-  * A single controller (SLES) VM node that also acts as the deployer
-  * 2 x compute (SLES) VMs
+  * A single controller VM node that also acts as the deployer
+  * 2 x compute VMs
+
+NOTE: The default distro is still hLinux, so if you want SLES VMs you
+will need to include `--sles-deployer --sles-control --sles-compute`;
+this should be changes soon.
+
+Alternatively try creating a `std-split` cloud which consists of 5 VMs
+   * A dedicated deployer
+   * 3 single node control planes, with shared Swift object storage
+   ** 1 node DB/MQ cluster
+   ** 1 node MML cluster
+   ** 1 node OpenStack Core cluster
+   ** 1 compute
+
+There is also a new `dac-min` model support for which should merge soon
+which is:
+   * 1 controller node, that is also a deployer
+   * 1 compute node
 
 ### Connecting to your cloud via CLI or Horizon UI
 
@@ -156,21 +163,21 @@ Additionally if you look at the `OS_AUTH_URL` entry in those creds
 files, you will see the IP address at which the Horizon UI can be
 accessed, from the host system.
 
-NOTE: You may need to retrieve the _**helion**_ cert from the
+NOTE: You may need to retrieve the _**ardana**_ cert from the
 deployer, and install it on the system where you are running your web
 browser, similarly to the documented Debian/Ubuntu instructions [here
 in the
-README.md](https://gerrit.suse.provo.cloud/ardana/ardana-dev-tools/blob/bootstrap/ocata/README.md#L495).
+README.md](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/README.md#installing-the-ca-certificate-for-the-tls-endpoints-into-the-deployer).
 
 ### Creating a different cloud
 
 If you want to create one of the other clouds, e.g. `minimal`,
-`deployerincloud`, or `padawan`, then append the cloud name to the end
+`deployerincloud`, or `standard`, then append the cloud name to the end
 of the `astack.sh` command line, e.g.:
 
-    % ardana-dev-tools/bin/astack.sh --sles-compute padawan
+    % ardana-dev-tools/bin/astack.sh --sles-compute standard
 
-NOTE: `padawan` requires ~90G to setup & run reliably, so probably not
+NOTE: `standard` requires ~90G to setup & run reliably, so probably not
 a good idea to play with on a system with only 64G RAM.
 
 ### Destroying a running cloud
@@ -196,8 +203,8 @@ Then you can re-deploy as a `deployerincloud-lite`, without having to
 rebuild anything, as follows:
 
     % ardana-dev-tools/bin/cleanup-slave
-    % mv ardana-dev-tools/scratch-hp_prerelease_ocata/deployer_output/hos-5.5.0-2017*.tar .
-    % ardana-dev-tools/bin/astack.sh --no-setup --tarball $(readlink -e hos-5.5.0-2017*.tar | sort | tail -1)  --sles-compute deployerincloud-lite
+    % mv ardana-dev-tools/scratch-master/deployer_output/ardana-0.9.0-2017*.tar .
+    % ardana-dev-tools/bin/astack.sh --no-setup --tarball $(readlink -e ardana-0.9.0-2017*.tar | sort | tail -1)  --sles-compute deployerincloud-lite
 
 
 This will re-use the _**deployer tarball**_ from the previous run, and
@@ -249,12 +256,12 @@ specified cloud, i.e. the following phases:
       * Clones (or refreshes) the git repos for the sources backing the venvs
           * Implemented in the `ardana-dev-tools/ansible/get-venv-sources.yml` playbook
           * Uses a `git` server corresponding to `ARDANA_SITE` (see above)
-          * NOTE: Can be skipped by setting `ARDANA_GET_UPDATE=no` in environment, or by specifying `--no-checkout` when running `build-venv.sh` directly.
+          * NOTE: Can be skipped by setting `ARDANA_GIT_UPDATE=no` in environment, or by specifying `--no-checkout` when running `build-venv.sh` directly.
       * Brings up, using Vagrant, required build VMs to build the venvs needed to deploy a cloud
       * Runs the `ardana-dev-tools/ansible/venv-build.yml` playbook to build venvs.
   * Cloud Provision
       * Bring up the specified cloud, using Vagrant
-          * Uses the `servers.yml` file in the associated cloud definition (e.g. `./scratch-hp_prerelease_ocata/input-model/ardana-input-model/2.0/hp-ci/deployerincloud-lite/data/servers.yml`) to specify the VMs in the cloud
+          * Uses the `servers.yml` file in the associated cloud definition (e.g. `./scratch-master/input-model/ardana-input-model/2.0/hp-ci/deployerincloud-lite/data/servers.yml`) to specify the VMs in the cloud
       * During provisioning of the _**deployer**_ VM (which may not be called `deployer`) will trigger the creation of the product tarball (FIXME: this isn't part of the Build phase for historical reasons; that technical debt will probably have to be addressed as we move the Build phase into OBS)
           * Contains ansible sources
               * Clones (or refreshes) the ansible sources git repos using `ardana-dev-tools/ansible/get-ansible-sources.yml` playbook
@@ -425,5 +432,5 @@ dynamically generated from `ardana-start.yml.j2` in the
 ## Additional Documentation Sources
 
 [Possibly out-dated astack.sh
-docs](http://docs.suse.provo.cloud/ardana-dev-tools/doc/build/html/hp/prerelease/newton/)
-carried over from HPE, but not maintained recently.
+docs](http://docs.suse.provo.cloud/ardana-dev-tools/doc/build/html/)
+- not maintained recently.
