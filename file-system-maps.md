@@ -40,7 +40,7 @@ This is the main control repo where all the action starts
     *   [`update-ansible.sh`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/update-ansible.sh) - propagate changes in an ansible repo to the deployer
     *   [`deployer/`](https://github.com/ArdanaCLM/ardana-dev-tools/tree/master/bin/deployer) - scripts to be run on the deployer
         *   [`run-in-scratch.sh`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/deployer/run-in-scratch.sh) - run a playbook
-    *   [`build-hlinux-artifacts`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/build-hlinux-artifacts) -
+    *   [`build-distro-artifacts`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/build-distro-artifacts) -
         retrieves OS installation ISOs for hlinux/RHEL/SLES,
         Octavia amphora (VM image containing HAproxy); builds
         Vagrant boxes and hLinux `.ova`; stores in
