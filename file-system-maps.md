@@ -116,7 +116,7 @@ When deploying from git via
 [`astack.sh`](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/bin/astack.sh),
 you need to check out the following:
 
-*   `ardana-input-model/`
+*   `ardana-input-model`
     *   `2.0/` - provides example and CI templates for standard ways to
         deploy the cloud; defines servers, networks, storage, services, etc.
         *   `examples/` - example configs which ship with the product
@@ -232,7 +232,8 @@ should be flexible since playbooks set
 *   `/opt/ardana` - not used!
     *   For a short time, our new rpms were installing here, but
         we scrapped that idea in favour of `/usr/share/ardana`
-*   `/opt/ardana_packager` rebranded from `/opt/hlm_packager` (PACKAGE_CONSTANTS.REPO_DIR)
+*   `/opt/ardana_packager` rebranded from `/opt/hlm_packager`
+    (`PACKAGE_CONSTANTS.REPO_DIR`)
     *   `/opt/ardana_packager/ardana` rebranded from `/opt/hlm_packager/hlm`
         *   in HLM, contains things like OS ISOs and repos
     *   `/opt/ardana_packager/ardana-0.9.0` rebranded from `/opt/hlm_packager/hos-5.0.0`
