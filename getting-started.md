@@ -136,7 +136,7 @@ This will create a three node cloud:
 
 NOTE: The default distro is still hLinux, so if you want SLES VMs you
 will need to include `--sles-deployer --sles-control --sles-compute`;
-this should be changes soon.
+this should be changed soon.
 
 Alternatively try creating a `std-split` cloud which consists of 5 VMs
    * A dedicated deployer
