@@ -51,3 +51,7 @@ dot -Tsvg -O NOV.dot
 ```
 
 Now view `NOV.dot.png` or `NOV.dot.svg` depending on which you generated.
+
+### Example output
+
+![](NOV-inventory.png)
