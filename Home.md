@@ -6,4 +6,5 @@ This wiki is only used by developers, and no guarantee is made that it will be k
 
 - [Ardana developer docs](https://github.com/SUSE/cloud/tree/master/docs/ardana), much of which should maybe be moved here
 - [Getting started with Ardana](getting-started)
+- [`astack.sh`](astack.sh)
 - [A filesystem map to help navigate around the directories used by Ardana](file-system-maps)
