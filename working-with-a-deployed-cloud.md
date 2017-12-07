@@ -45,12 +45,12 @@ can be accessed, from the host system.
 Depending on where you run your browser, you may need to use `ssh`
 port forwarding to reach the dashboard, e.g.
 
-1.   On your local host create a tunnel:
+1.  On your local host create a tunnel:
 
         ssh -N -L 8443:HORIZON_IP:443 ardana@HOST_IP
 
-1.   Point your browser to https://localhost:8443
-1.   Use the triplet (default / admin / OS_PASSWORD) to login
+1.  Point your browser to https://localhost:8443
+1.  Use the triplet (default / admin / OS_PASSWORD) to login
 
 NOTE: You may need to retrieve the _**ardana**_ cert from the
 deployer, and install it on the system where you are running your web
