@@ -136,13 +136,14 @@ this should be changed soon.
 Alternatively try creating a `std-split` cloud which consists of 5 VMs
    * A dedicated deployer
    * 3 single node control planes, with shared Swift object storage
-   ** 1 node DB/MQ cluster
-   ** 1 node MML cluster
-   ** 1 node OpenStack Core cluster
-   ** 1 compute
+       * 1 node DB/MQ cluster
+       * 1 node MML cluster
+       * 1 node OpenStack Core cluster
+   * 1 compute
 
 There is also a new `dac-min` model support for which should merge soon
 which is:
+
    * 1 controller node, that is also a deployer
    * 1 compute node
 
