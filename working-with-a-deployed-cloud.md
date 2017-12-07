@@ -6,13 +6,13 @@ if not, please first see the [getting started page](getting-started).
 
 ## Contents
 
-* [Choosing the right Vagrant model](#user-content-choosing-the-right-vagrant-model)
-* [ssh to the deployer node](#user-content-ssh-to-the-deployer-node)
-* [Using the OpenStack CLI](#user-content-using-the-openstack-cli)
-* [Using Horizon dashboard](#user-content-using-horizon-dashboard)
-* [Updating ansible source in a deployed developer cloud](#user-content-updating-ansible-source-in-a-deployed-developer-cloud)
-* [Updating a venv in a deployed developer cloud](#user-content-updating-a-venv-in-a-deployed-developer-cloud)
-* [Recovering from crashed services](#user-content-recovering-from-crashed-services)
+* [Choosing the right Vagrant model](#choosing-the-right-vagrant-model)
+* [ssh to the deployer node](#ssh-to-the-deployer-node)
+* [Using the OpenStack CLI](#using-the-openstack-cli)
+* [Using Horizon dashboard](#using-horizon-dashboard)
+* [Updating ansible source in a deployed developer cloud](#updating-ansible-source-in-a-deployed-developer-cloud)
+* [Updating a venv in a deployed developer cloud](#updating-a-venv-in-a-deployed-developer-cloud)
+* [Recovering from crashed services](#recovering-from-crashed-services)
 
 ## Choosing the right Vagrant model
 

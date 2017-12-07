@@ -10,9 +10,9 @@ build process into IBS.
 
 ## Contents
 
-*   [Anatomy of a HOS Vagrant Model](#user-content-anatomy-of-a-hos-vagrant-model)
-*   [Logs from Vagrant operations](#user-content-logs-from-vagrant-operations)
-*   [SSH'ing to a running cloud](#user-content-sshing-to-a-running-cloud)
+*   [Anatomy of a HOS Vagrant Model](#anatomy-of-a-hos-vagrant-model)
+*   [Logs from Vagrant operations](#logs-from-vagrant-operations)
+*   [SSH'ing to a running cloud](#sshing-to-a-running-cloud)
 
 ## Anatomy of a HOS Vagrant Model
 
