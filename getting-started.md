@@ -20,10 +20,6 @@
 * [How astack.sh deploys a Cloud](#user-content-how-astacksh-deploys-a-cloud)
 * [How Vagrant is used](#user-content-how-vagrant-is-used)
 * [Working with a deployed cloud](#user-content-working-with-a-deployed-cloud)
-  * [Updating ansible source in a deployed developer cloud](#user-content-updating-ansible-source-in-a-deployed-developer-cloud)
-  * [Updating a venv in a deployed developer cloud](#user-content-updating-a-venv-in-a-deployed-developer-cloud)
-  * [Find Horizon URL](#user-content-find-horizon-url)
-  * [Recovering from crashed services](#user-content-recovering-from-crashed-services)
 * [Additional Documentation Sources](#user-content-additional-documentation-sources)
 
 ## Scope
