@@ -55,6 +55,8 @@ is an even more rapidly moving target.)
 
 ## Known Issues
 
+There are no known issues - Ardana is perfectly working and guaranteed
+100% free of bugs.  Let's ship it!
 
 ## Clone the basic repos
 
