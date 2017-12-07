@@ -8,6 +8,12 @@ Vagrant is additionally used to bring up the build VMs used to build
 venvs, although the SUSEification squad is working to transfer the
 build process into IBS.
 
+## Contents
+
+*   [Anatomy of a HOS Vagrant Model](#user-content-anatomy-of-a-hos-vagrant-model)
+*   [Logs from Vagrant operations](#user-content-logs-from-vagrant-operations)
+*   [SSH'ing to a running cloud](#user-content-sshing-to-a-running-cloud)
+
 ## Anatomy of a HOS Vagrant Model
 
 The `Vagrantfile` in a Ardana Vagrant Model directory is based around leveraging
