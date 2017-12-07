@@ -231,66 +231,17 @@ The `ardana-dev-tools` tooling creates logs under the
 The logs associated with _**ansible**_ operations run on the deployer
 node can be found in the `~/.ansible/logs` on the deployer node.
 
----
 ## How `astack.sh` deploys a Cloud
 
 See [the wiki page on `astack.sh`](astack.sh.md).
 
----
-
 ## How Vagrant is used
 
-Vagrant is used to bring up the VMs that make a cloud, using details
-specified in the input model associated with the specified cloud.
-
-Additionally Vagrant is used to bring up the build VMs used to build venvs.
-
-### Anatomy of a HOS Vagrant Model
-
-The `Vagrantfile` in a Ardana Vagrant Model directory is based around leveraging
-the `ardana-dev-tools/lib/ardana_vagrant_helper.rb` ruby library to do
-the actual definition of the `Vagrantfile` content, based upon the
-`servers.yml` file specified in the
-`ardana-input-model/2.0/ardana-ci/${cloud}/data` directory. The
-_**roles**_ assigned to the servers in that file are used to determine
-the memory, CPU and disk setup of the VMs created by Vagrant, as per
-the hash tables near the top of the `ardana_vagrant_helper.rb`
-file. Many of these allocations can be overridden using environment
-variables as well.
-
-#### Logs from Vagrant operations
-
-Logs for various vagrant operations can be found under
-`ardana-dev-tools/logs/vagrant`:
-
-  * `build-vagrant-vagrant-up.log` covers the bring-up and provisioning of the build VMs
-  * `cloud-vagrant-up.log` covers the bring up and provisioning of the cloud VMs
-  * `astack-ssh-config.log` covers the generation of the astack-ssh-config file, see below.
-
-#### SSH'ing to a running cloud
-
-Once a cloud has been deployed, a file called `astack-ssh-config` will
-be created in the
-`ardana-dev-tools/ardana-vagrant-models/${cloud}-vagrant` which contains
-all the relevant SSH config settings extracted from Vagrant. This is
-done for 2 reasons:
-
-1.  `ssh -F astack-ssh-config ${node}` is faster that `vagrant ssh ${node}`
-1.  If `astack.sh` was run in CI mode, which is specified via the `--ci` option, then the login account name will be `ardanauser` rather than `stack` but if you don't have the necessary environment variable set when you run `vagrant ssh ${node}` then Vagrant will still try to use `stack` and fail.
-
-So with the default setup, you can access the **deployer** node with:
-
-    ssh -F /home/ardana/ardana-dev-tools/ardana-vagrant-models/deployerincloud-lite-vagrant/astack-ssh-config ccn-0001`
-
-Compute nodes are **cpn-0001** and **cpn-0002** in this setup.
-
----
+See [the wiki page on Vagrant](Vagrant).
 
 ## Working with a deployed cloud
 
 See [Working with a deployed cloud](working-with-a-deployed-cloud).
-
----
 
 ## Additional Documentation Sources
 [ardana-dev-tools/README.md](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/README.md)
