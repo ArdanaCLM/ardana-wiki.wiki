@@ -148,21 +148,7 @@ which is:
 
 ### Connecting to your cloud via CLI or Horizon UI
 
-Once you have deployed your cloud you will need to log in to the
-deployer node (`ccn-0001` in the case of `deployerincloud-lite`) to
-obtain the basic admin credentials, e.g. `service.osrc` or
-`keystone.osrc`, which can be used to manage relevant resources, or
-create additional accounts.
-
-Additionally if you look at the `OS_AUTH_URL` entry in those creds
-files, you will see the IP address at which the Horizon UI can be
-accessed, from the host system.
-
-NOTE: You may need to retrieve the _**ardana**_ cert from the
-deployer, and install it on the system where you are running your web
-browser, similarly to the documented Debian/Ubuntu instructions [here
-in the
-README.md](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/README.md#installing-the-ca-certificate-for-the-tls-endpoints-into-the-deployer).
+See [Working with a deployed cloud](working-with-a-deployed-cloud).
 
 ### Creating a different cloud
 

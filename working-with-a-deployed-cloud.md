@@ -6,19 +6,59 @@ if not, please first see the [getting started page](getting-started).
 
 ## Contents
 
+* [Choosing the right Vagrant model](#user-content-choosing-the-right-vagrant-model)
+* [ssh to the deployer node](#user-content-ssh-to-the-deployer-node)
+* [Using the OpenStack CLI](#user-content-using-the-openstack-cli)
+* [Using Horizon dashboard](#user-content-using-horizon-dashboard)
 * [Updating ansible source in a deployed developer cloud](#user-content-updating-ansible-source-in-a-deployed-developer-cloud)
 * [Updating a venv in a deployed developer cloud](#user-content-updating-a-venv-in-a-deployed-developer-cloud)
-* [Find Horizon URL](#user-content-find-horizon-url)
 * [Recovering from crashed services](#user-content-recovering-from-crashed-services)
 
-## Working with a deployed cloud
+## Choosing the right Vagrant model
 
-When you run `astack.sh`, and either specify a cloud, or use the
-default one, which should be `deployerincloud-lite` for the Bootstrap
-work, this means you will use the Vagrant "model" as specified in the
+When you run `astack.sh`, and either specify a cloud or use the
+default one which is `deployerincloud-lite`, this means you will use
+the Vagrant "model" as specified in the
 `ardana-dev-tools/ardana-vagrant-models/${cloud}-vagrant` directory.
 
-### Updating ansible source in a deployed developer cloud
+## ssh to the deployer node
+
+Once you have deployed your cloud you will need to log in to the
+deployer node.  In the case of some Vagrant models, the deployer doubles
+as a controller node.  For example, with `deployerincloud-lite`,
+it is called `ccn-0001`:
+
+    ssh -F ardana-dev-tools/ardana-vagrant-models/deployerincloud-lite-vagrant/astack-ssh-config ccn-0001
+
+## Using the OpenStack CLI
+
+In the home directory on the deployer you will find the basic admin
+credentials, e.g. `service.osrc` or `keystone.osrc`, which can be used
+to manipulate the OpenStack environment via the standard CLI tools.
+
+## Using Horizon dashboard
+
+Additionally if you search in the `service.osrc` for the `OS_AUTH_URL` and
+`OS_PASSWORD`, you will see the IP address and password at which the Horizon UI
+can be accessed, from the host system.
+
+Depending on where you run your browser, you may need to use `ssh`
+port forwarding to reach the dashboard, e.g.
+
+1.   On your local host create a tunnel:
+
+        ssh -N -L 8443:HORIZON_IP:443 ardana@HOST_IP
+
+1.   Point your browser to https://localhost:8443
+1.   Use the triplet (default / admin / OS_PASSWORD) to login
+
+NOTE: You may need to retrieve the _**ardana**_ cert from the
+deployer, and install it on the system where you are running your web
+browser, similarly to the documented Debian/Ubuntu instructions [here
+in the
+README.md](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/README.md#installing-the-ca-certificate-for-the-tls-endpoints-into-the-deployer).
+
+## Updating ansible source in a deployed developer cloud
 
 A utility script has been provided to allow you to update the ansible
 sources in a deployed developer cloud, and can be used as followed:
@@ -31,7 +71,7 @@ sources in a deployed developer cloud, and can be used as followed:
      ansible sources, you can specify it on the end of the command line,
      e.g. `../../bin/update-ansible.sh nova-ansible nova-deploy.yml`
 
-### Updating a venv in a deployed developer cloud
+## Updating a venv in a deployed developer cloud
 
 A utility script has been provided to allow you to update a venv in a
 deployed developer cloud, and can be used as followed:
@@ -47,17 +87,7 @@ deployed developer cloud, and can be used as followed:
      remember to include the `--sles` option when running
      `update-venv.sh`.
 
-### Find Horizon URL
-
-1. SSH into the deployer (`ssh -F ./astack-ssh-config ccn-0001`), and
-   search in the `service.osrc` for the `OS_AUTH_URL` and
-   `OS_PASSWORD`
-1. In your local host create a tunnel: `ssh -N -L 8443:IP_AUTH_URL:443
-   ardana@IP_YOUR_SLOT`
-1. Point your browser to https://localhost:8443
-1. Use the triplet (default/admin/OS_PASSWORD) to login
-
-### Recovering from crashed services
+## Recovering from crashed services
 
 Due to `deployerincloud-lite` running with a minimal RAM profile, you
 may find that services on your controller get killed by the kernel
