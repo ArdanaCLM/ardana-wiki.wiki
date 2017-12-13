@@ -37,6 +37,7 @@ Here is some example output created when running on the `ardana-dev-tools`
 repository:
 
 - [Just playbooks and roles](https://w3.nue.suse.com/~aspiers/cloud/ansible-viz/ardana-dev-tools-roles.html)
+- [Playbooks, roles, and tasks](https://w3.nue.suse.com/~aspiers/cloud/ansible-viz/ardana-dev-tools-tasks.html)
 - [Everything](https://w3.nue.suse.com/~aspiers/cloud/ansible-viz/ardana-dev-tools.html)
 
 ### TODO
