@@ -33,11 +33,16 @@ to the generated HTML page.
 
 ### Example output
 
-Here is [example output created when running on the `ardana-dev-tools`
-repository](https://w3.nue.suse.com/~aspiers/cloud/ansible-viz/ardana-dev-tools.html).
+Here is some example output created when running on the `ardana-dev-tools`
+repository:
+
+- [Just playbooks and roles](https://w3.nue.suse.com/~aspiers/cloud/ansible-viz/ardana-dev-tools-roles.html)
+- [Everything](https://w3.nue.suse.com/~aspiers/cloud/ansible-viz/ardana-dev-tools.html)
 
 ### TODO
 
-Still to try:
+- Run on the huge deployer Ansible codebase:
 
-    bundle exec ruby ansible-viz.rb ~/scratch/ansible/next/ardana/ansible
+        bundle exec ruby ansible-viz.rb ~/scratch/ansible/next/ardana/ansible
+
+- Submit all the code changes and issues found upstream.
