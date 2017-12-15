@@ -43,7 +43,7 @@ repository:
 
 ### See also
 
-- [Ansible-inventory-graph](Ansible-inventory-graph)
+- [Ansible inventory graph](Ansible-inventory-graph)
 
 ### TODO
 
