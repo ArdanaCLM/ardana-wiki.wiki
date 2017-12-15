@@ -10,12 +10,11 @@ https://github.com/sebn/ansible-roles-graph seems incredibly basic and didn't wo
 
 ## `ansible-viz`
 
-- https://github.com/lxsli/ansible-viz
+- https://github.com/aspiers/ansible-viz
 
-Marked as a dead project, but nevertheless seems to be reasonably
+Was marked as a dead project, but nevertheless seems to be reasonably
 sophisticated - even has a test suite!  @aspiers has revived this by
-[fixing a load of bugs, and adding a few
-enhancements](https://github.com/aspiers/ansible-viz/compare/fixes?expand=1).
+fixing a load of bugs, adding a few enhancements, and [taking over maintainership](https://github.com/lxsli/ansible-viz/issues/3).
 
 ### Usage
 
