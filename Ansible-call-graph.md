@@ -4,9 +4,11 @@ Since our playbooks are big and complex, it would be very helpful to
 be able to automatically generate visualizations of the relationships
 between the various components.
 
-## `ansible-roles-graph`
+## Tools which didn't help (so far)
 
-https://github.com/sebn/ansible-roles-graph seems incredibly basic and didn't work.
+- [ansible-roles-graph](https://github.com/sebn/ansible-roles-graph) seems incredibly basic and didn't work.
+- [ARA](https://github.com/openstack/ara) looks like an awesome tool, but it doesn't generate graphs. It also relies on run-time analysis, which has both pros and cons vs. static analysis. 
+- [ansigenome](https://github.com/nickjj/ansigenome) does lots of things we probably don't need, and also does graphing, but not very well (and it didn't work at all when @aspiers tried it).
 
 ## `ansible-viz`
 
