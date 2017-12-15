@@ -32,6 +32,10 @@ This will generate `viz.html` in the current directory.  You then need
 to serve this and also `viz.js` from some webserver, and then browse
 to the generated HTML page.
 
+### Known issues
+
+The most important one is that it [doesn't handle playbooks with no tasks](https://github.com/aspiers/ansible-viz/issues/5), but see https://github.com/aspiers/ansible-viz/issues/ for the full list.
+
 ### Example output
 
 Here is some example output created when running on the `ardana-dev-tools`
