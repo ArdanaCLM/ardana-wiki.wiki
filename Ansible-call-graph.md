@@ -34,7 +34,7 @@ to the generated HTML page.
 
 ### Known issues
 
-The most important one is that it [doesn't handle playbooks with no tasks](https://github.com/aspiers/ansible-viz/issues/5), but see https://github.com/aspiers/ansible-viz/issues/ for the full list.
+The most important one is that it [doesn't handle roles with no tasks](https://github.com/aspiers/ansible-viz/issues/5), but see https://github.com/aspiers/ansible-viz/issues/ for the full list.
 
 ### Example output
 
