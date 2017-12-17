@@ -70,10 +70,11 @@ served by the ardana group, to your local system:
 
 These git repos contain the necessary changes to allow you to run
 the `astack.sh` command to create a `deployerincloud-lite` model based
-cloud. It is a good idea to clone the ardana-input-model.git repo as
+cloud. It is a good idea to clone the `ardana-input-model.git` repo, as
 that speeds up vagrant commands such as `vagrant status` or `vagrant ssh`.
 
-**NOTE: Additional local clones of Ardana repos must be cloned at the same level as the ardana-dev-tools.git repo.**
+**NOTE: Additional local clones of Ardana repos must be cloned at the
+same level as the ardana-dev-tools.git repo.**
 
 ## Setting up your environment
 
