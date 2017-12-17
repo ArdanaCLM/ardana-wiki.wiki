@@ -43,16 +43,16 @@ is an even more rapidly moving target.)
 * Need to [install SUSE certificates](http://ca.suse.de/gettingstarted/)
   if you want to resolve the git SSL warning.
 * Need ansible installed.
-* Need network access to both gerrit.suse.provo.cloud and Provo site.
+* Need network access to both gerrit.suse.provo.cloud and Provo site
+  (see info on the
+  [Cisco VPN](https://wiki.microfocus.net/index.php?title=SUSE-Development/OPS/Services/OpenVPN/Novell_Cisco_VPN)
+  and [R&D VPN](https://wiki.microfocus.net/index.php/Services_Team/Policies/openVPN)).
 * Need your SSH keys and a username setup in your gerrit account.
 * Patience during the initial runs that download large files.
 
 ## Useful Links
 
 * Ardana [file system maps](file-system-maps) wiki page should help with navigating the files and directories mentioned in this guide
-* Install SUSE certificates - http://ca.suse.de/gettingstarted/
-* Cisco VPN - https://wiki.microfocus.net/index.php?title=SUSE-Development/OPS/Services/OpenVPN/Novell_Cisco_VPN
-* R&D VPN - https://wiki.microfocus.net/index.php/Services_Team/Policies/openVPN
 
 ## Known Issues
 
