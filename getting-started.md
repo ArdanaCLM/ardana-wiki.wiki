@@ -42,7 +42,8 @@ is an even more rapidly moving target.)
 * Need git installed.
 * Need to [install SUSE certificates](http://ca.suse.de/gettingstarted/)
   if you want to resolve the git SSL warning.
-* Need ansible installed.
+* Need Ansible installed.  You can get this from
+  [the `Cloud:OpenStack:Pike` project in OBS](https://download.opensuse.org/repositories/Cloud:/OpenStack:/Pike/).
 * Need network access to both gerrit.suse.provo.cloud and Provo site
   (see info on the
   [Cisco VPN](https://wiki.microfocus.net/index.php?title=SUSE-Development/OPS/Services/OpenVPN/Novell_Cisco_VPN)
