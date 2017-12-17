@@ -40,7 +40,8 @@ is an even more rapidly moving target.)
 * Need an openSUSE Leap 42.2/2 or Ubuntu Trusty/Xenial system
 * Need passwordless sudo setup for your account on your test system.
 * Need git installed.
-* Need to install SUSE certificates if you want to resolve the git SSL warning.
+* Need to [install SUSE certificates](http://ca.suse.de/gettingstarted/)
+  if you want to resolve the git SSL warning.
 * Need ansible installed.
 * Need network access to both gerrit.suse.provo.cloud and Provo site.
 * Need your SSH keys and a username setup in your gerrit account.
