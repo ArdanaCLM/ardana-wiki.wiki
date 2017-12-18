@@ -69,7 +69,7 @@ served by the ardana group, to your local system:
 * [ardana/ardana-input-model.git](https://gerrit.suse.provo.cloud/ardana/ardana-input-model)
 
 These git repos contain the necessary changes to allow you to run
-the `astack.sh` command to create a `deployerincloud-lite` model based
+the [`astack.sh`](astack.md) command to create a `deployerincloud-lite` model based
 cloud. It is a good idea to clone the `ardana-input-model.git` repo, as
 that speeds up vagrant commands such as `vagrant status` or `vagrant ssh`.
 
@@ -79,7 +79,7 @@ same level as the ardana-dev-tools.git repo.**
 ## Setting up your environment
 
 At a minimum you shouldn't need to setup anything in your environment
-to be able to use astack.sh. However there are some options available
+to be able to use `astack.sh`. However there are some options available
 to fine tune your workflow.
 
 ### Specifying the site from which to retrieve artifacts and git repos
@@ -206,7 +206,7 @@ See [the wiki page on logs](logs).
 
 ## How `astack.sh` deploys a Cloud
 
-See [the wiki page on `astack.sh`](astack.sh.md).
+See [the wiki page on `astack.sh`](astack.sh).
 
 ## How Vagrant is used
 
