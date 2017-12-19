@@ -2,9 +2,10 @@
 
 This wiki is only used by developers, and no guarantee is made that it will be kept for a long time - the content may only be short-lived, or we might decide to move it elsewhere at any point.  Proceed at your own peril ;-)
 
-## Contents
+## Resources
 
-- [Ardana developer docs](https://github.com/SUSE/cloud/tree/master/docs/ardana), much of which should maybe be moved here
+- [Ardana developer docs only accessible via GitHub accounts in the SUSE organization](https://github.com/SUSE/cloud/tree/master/docs/ardana).  Any public information there should probably be moved here, leaving only the SUSE internal information behind.
+- The old, temporary [Ardana-Bootstrap organization on gitlab.suse.de](https://gitlab.suse.de/Ardana-Bootstrap/hlm-dev-tools/wikis/home) has some useful information, of which the SUSE internal-only stuff should probably be moved to the above location, and the rest moved here.
 - [Getting started with Ardana](getting-started)
 - [`astack.sh`](astack.sh)
 - [Use of Vagrant with Ardana](Vagrant)
