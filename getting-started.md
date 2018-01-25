@@ -37,18 +37,28 @@ is an even more rapidly moving target.)
 
 ## The basic checklist for getting started
 
-* Need an openSUSE Leap 42.2/2 or Ubuntu Trusty/Xenial system
+* Need an openSUSE Leap 42.2/2 or Ubuntu Trusty/Xenial or SLES 12 SP3 system
 * Need passwordless sudo setup for your account on your test system.
+  (Described in ardana-dev-tools/README.md)
 * Need git installed.
+  * Also, if planning to do development and submit reviews, install git-review (available in YaST).
 * Need to [install SUSE certificates](http://ca.suse.de/gettingstarted/)
   if you want to resolve the git SSL warning.
+* Need python-devel and libopenssl-devel installed (from YaST on SLES).
 * Need Ansible installed.  You can get this from
   [the `Cloud:OpenStack:Pike` project in OBS](https://download.opensuse.org/repositories/Cloud:/OpenStack:/Pike/).
+  Or `sudo pip install "ansible==1.9.6"` on SLES.
 * Need network access to both gerrit.suse.provo.cloud and Provo site
   (see info on the
   [Cisco VPN](https://wiki.microfocus.net/index.php?title=SUSE-Development/OPS/Services/OpenVPN/Novell_Cisco_VPN)
   and [R&D VPN](https://wiki.microfocus.net/index.php/Services_Team/Policies/openVPN)).
 * Need your SSH keys and a username setup in your gerrit account.
+* On a fresh SLES install, validate vagrant is installed (1.7.4 works) and that
+  the user is part of the libvirt group.
+  * Run `usermod -a -G libvirt <username>` if needed, and logout/login.
+* For some setups, may need to verify
+  [nested virtualization](https://docs.openstack.org/devstack/latest/guides/devstack-with-nested-kvm.html)
+  is enabled.
 * Patience during the initial runs that download large files.
 
 ## Useful Links
@@ -157,13 +167,14 @@ See [Working with a deployed cloud](working-with-a-deployed-cloud).
 ### Creating a different cloud
 
 If you want to create one of the other clouds, e.g. `minimal`,
-`deployerincloud`, or `standard`, then append the cloud name to the end
-of the `astack.sh` command line, e.g.:
+`deployerincloud`, `std-min`, or `standard`, then append the cloud name to
+the end of the `astack.sh` command line, e.g.:
 
     % ardana-dev-tools/bin/astack.sh --sles-compute standard
 
 NOTE: `standard` requires ~90G to setup & run reliably, so probably not
-a good idea to play with on a system with only 64G RAM.
+a good idea to play with on a system with only 64G RAM.  `std-min` is
+recommended for smaller deployments.
 
 ### Destroying a running cloud
 
@@ -217,8 +228,10 @@ See [the wiki page on Vagrant](Vagrant).
 See [Working with a deployed cloud](working-with-a-deployed-cloud).
 
 ## Additional Documentation Sources
-[ardana-dev-tools/README.md](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/README.md)
-[Possibly out-dated astack.sh
-docs](http://docs.suse.provo.cloud/ardana-dev-tools/doc/build/html/)
-- not maintained recently.
-[Helion OpenStack 5.0 Docs](https://docs.hpcloud.com/hos-5.x/) - Ardana predecessor
+* [ardana-dev-tools/README.md](https://github.com/ArdanaCLM/ardana-dev-tools/blob/master/README.md)
+
+* [Possibly out-dated astack.sh
+  docs](http://docs.suse.provo.cloud/ardana-dev-tools/doc/build/html/)
+
+* not maintained recently.
+  * [Helion OpenStack 5.0 Docs](https://docs.hpcloud.com/hos-5.x/) - Ardana predecessor
