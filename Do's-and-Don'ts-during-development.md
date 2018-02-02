@@ -1,0 +1,1 @@
+Moved to https://github.com/ArdanaCLM/ardana-wiki/wiki/Dos-and-Donts-during-development
