@@ -10,4 +10,6 @@ A list with common mistakes that should be avoided when changing the Ardana code
 1) For single/multi line modifications in a service file, there are so called ```drop-in directories``` (eg ```/etc/systemd/apache2.service.d/```) where adjustments can be made (see https://www.freedesktop.org/software/systemd/man/systemd.unit.html)
 
 # templates for system service config files
-1) Do not 
+1) Try hard to avoid copying system configuration files into ansible templates as they get modified with updates from
+e.g. the package maintainer over time and can run out of sync. Prefer to modify only the one setting that you want
+to modify over what is shipped in the package. 
