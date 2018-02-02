@@ -12,4 +12,8 @@ A list with common mistakes that should be avoided when changing the Ardana code
 # templates for system service config files
 1) Try hard to avoid copying system configuration files into ansible templates as they get modified with updates from
 e.g. the package maintainer over time and can run out of sync. Prefer to modify only the one setting that you want
-to modify over what is shipped in the package. 
+to modify over what is shipped in the package.
+
+# Links in /usr/bin or /usr/sbin
+1) Do not link any scripts/binaries into ```/usr/bin/```, ```/usr/sbin/```, ```/bin/``` or ```/sbin/```. Theses directories and containing files are owned by packages. Instead use ```/usr/local/bin``` and /usr/local/sbin/``` if absolutely necessary
+
