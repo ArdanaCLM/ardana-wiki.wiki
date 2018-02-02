@@ -1,0 +1,5 @@
+A list with common mistakes that should be avoided when changing the Ardana codebase. This is required when Ardana gets integrated into a distribution like openSUSE or SLES.
+
+# systemd service files
+1) Do not install or override systemd services files into ```/usr/lib/systemd/system/```. These files are owned by packages (eg. RPM) and might be overwritten from a package update. Use ```/etc/systemd/system/``` instead.
+1) For single/multi line modifications in a service file, there are so called ```drop-in directories``` (eg ```/etc/systemd/apache2.service.d/```) where adjustments can be made (see https://www.freedesktop.org/software/systemd/man/systemd.unit.html)
