@@ -20,6 +20,6 @@ to modify over what is shipped in the package.
 # Stuff under /opt
 The /opt space is reserved for ISVs and should be avoided by distribution vendors (e.g. SUSE). better move it under /usr/lib or /var/lib
 
-# Stuff under /var/wwww
+# Stuff under /var/www
 On SUSE /var/www is relocated to /srv/www. While both paths work fine and there isn't a major difference, it should be consolidated under /srv/www eventually.
 
