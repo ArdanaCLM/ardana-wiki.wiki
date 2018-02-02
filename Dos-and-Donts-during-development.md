@@ -15,5 +15,5 @@ e.g. the package maintainer over time and can run out of sync. Prefer to modify 
 to modify over what is shipped in the package.
 
 # Links in /usr/bin or /usr/sbin
-1) Do not link any scripts/binaries into ```/usr/bin/```, ```/usr/sbin/```, ```/bin/``` or ```/sbin/```. Theses directories and containing files are owned by packages. Instead use ```/usr/local/bin``` and /usr/local/sbin/``` if absolutely necessary
+1) Do not link any scripts/binaries into ```/usr/bin/```, ```/usr/sbin/```, ```/bin/``` or ```/sbin/```. Theses directories and containing files are owned by packages. Instead use ```/usr/local/bin``` and ```/usr/local/sbin/``` if absolutely necessary
 
