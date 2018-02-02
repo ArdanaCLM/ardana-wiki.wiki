@@ -17,3 +17,9 @@ to modify over what is shipped in the package.
 # links in /usr/bin or /usr/sbin
 1) Do not link any scripts/binaries into ```/usr/bin/```, ```/usr/sbin/```, ```/bin/``` or ```/sbin/```. Theses directories and containing files are owned by packages. Instead use ```/usr/local/bin``` and ```/usr/local/sbin/``` if absolutely necessary
 
+# Stuff under /opt
+The /opt space is reserved for ISVs and should be avoided by distribution vendors (e.g. SUSE). better move it under /usr/lib or /var/lib
+
+# Stuff under /var/wwww
+On SUSE /var/www is relocated to /srv/www. While both paths work fine and there isn't a major difference, it should be consolidated under /srv/www eventually.
+
