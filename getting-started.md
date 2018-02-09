@@ -48,8 +48,9 @@ will probably continue to be for quite a long time).
 | Ardana deployment technique | `astack.sh` | `ardana-job` |
 | --------------------------- | ----------- | -------------|
 | Documentation | This page (see below) | [link](https://github.com/SUSE-Cloud/automation/blob/master/docs/ardana/testing.md) |
-| Mode | "Legacy" | "Non-legacy" |
+| Mode | "Legacy", like HLM | "Non-legacy" / "SUSEified" |
 | Ease of use | Fairly easy | Very easy (just trigger Jenkins job) |
+| Can log in and modify cloud | Yes | Yes |
 | Flexibility of configuration | Very flexible | Opinionated, not yet flexible |
 | Runs on | any `libvirt` hypervisor | [ECP](https://engcloud.prv.suse.net/project/instances/) |
 | Triggered | manually / automatically via Gerrit reviews (gozer) | by manual runs of Jenkins job (i.e. no CI yet) | 
