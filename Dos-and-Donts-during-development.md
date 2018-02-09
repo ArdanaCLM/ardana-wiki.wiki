@@ -20,7 +20,7 @@ A list with common mistakes that should be avoided when changing the Ardana code
 
 ## Stuff under `/opt`
 
-The `/opt` space is reserved for ISVs and should be avoided by distribution vendors (e.g. SUSE).  Better move it under `/usr/lib` or `/var/lib`.
+The `/opt` space is reserved for ISVs (independent software vendors) and should be avoided by distribution vendors (e.g. SUSE).  Better move it under `/usr/lib` or `/var/lib`.
 
 ## Stuff under `/var/www`
 
