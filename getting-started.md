@@ -26,14 +26,39 @@
 
 This document provides a quickstart guide for deploying Ardana using
 the "legacy" installation mechanism which works very similar to how it
-worked with HLM/HOS.  It's a rapidly moving target, so if you find
+worked with HLM/HOS.  It's a somewhat moving target, so if you find
 errors or omissions here, please fix them!
 
-([We are also developing a "SUSE-ified" installation
-mechanism](https://suse-jira.dyndns.org/secure/RapidBoard.jspa?rapidView=1164)
+## Alternative deployment route
+
+As an alternative to the method documented below, there is also a
+["SUSEified" installation
+mechanism](https://github.com/SUSE-Cloud/automation/blob/master/docs/ardana/testing.md)
+developed by the [SUSEification
+Squad](https://suse-jira.dyndns.org/secure/RapidBoard.jspa?rapidView=1164)
 based on [rpms built in IBS (the Internal Build
-Service)](https://build.suse.de/project/show/Devel:Cloud:8), but that
-is an even more rapidly moving target.)
+Service)](https://build.suse.de/project/show/Devel:Cloud:8).  That is
+an even more rapidly moving target, but it is the way that Ardana will
+be distributed in SOC8, so it's recommended to try that unless you
+have a specific reason to use `astack.sh` (of which there are many and
+will probably continue to be for quite a long time).
+
+## Quick comparison of the deployment techniques
+
+| Ardana deployment technique | `astack.sh` | `ardana-job` |
+| --------------------------- | ----------- | -------------|
+| Documentation | This page (see below) | [link](https://github.com/SUSE-Cloud/automation/blob/master/docs/ardana/testing.md) |
+| Mode | "Legacy" | "Non-legacy" |
+| Ease of use | Fairly easy | Very easy (just trigger Jenkins job) |
+| Flexibility of configuration | Very flexible | Opinionated, not yet flexible |
+| Runs on | any `libvirt` hypervisor | [ECP](https://engcloud.prv.suse.net/project/instances/) |
+| Triggered | manually / automatically via Gerrit reviews (gozer) | by manual runs of Jenkins job (i.e. no CI yet) | 
+| Input models supported | Several | Only one (will change soon) |
+| Build phase | Builds product artifacts and ISO itself | None (relies on IBS to build them) |
+| Installation of venvs | From tarballs | From rpms built in IBS |
+| `deployer_media_legacy_layout` Ansible variable | `true` | `false` |
+
+We hope to unify these approaches together over the next few months.
 
 ## The basic checklist for getting started
 
