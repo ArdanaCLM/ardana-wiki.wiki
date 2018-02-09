@@ -45,6 +45,8 @@ repository:
 - [Playbooks, roles, and tasks](https://w3.nue.suse.com/~aspiers/cloud/ansible-viz/ardana-dev-tools-tasks.html)
 - [Everything](https://w3.nue.suse.com/~aspiers/cloud/ansible-viz/ardana-dev-tools.html)
 
+There are [more examples from the same place](https://w3.nue.suse.com/~aspiers/cloud/ansible-viz/).
+
 ### See also
 
 - [Ansible inventory graph](Ansible-inventory-graph)
