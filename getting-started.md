@@ -47,7 +47,7 @@ will probably continue to be for quite a long time).
 
 | Ardana deployment technique | `astack.sh` | `ardana-job` |
 | --------------------------- | ----------- | -------------|
-| Documentation | This page (see below) | [link](https://github.com/SUSE-Cloud/automation/blob/master/docs/ardana/testing.md) |
+| Documentation | This page (see below) | [doc in `automation` repo](https://github.com/SUSE-Cloud/automation/blob/master/docs/ardana/testing.md) |
 | Mode | "Legacy", like HLM | "Non-legacy" / "SUSEified" |
 | Ease of use | Fairly easy | Very easy (just trigger Jenkins job) |
 | Can log in and modify cloud | Yes | Yes |
