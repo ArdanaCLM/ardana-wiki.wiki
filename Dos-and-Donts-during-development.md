@@ -26,3 +26,20 @@ The `/opt` space is reserved for ISVs (independent software vendors) and should 
 
 On SUSE `/var/www` is relocated to `/srv/www`. While both paths work fine and there isn't a major difference, it should be consolidated under `/srv/www` eventually.
 
+## Creating Service Accounts
+
+Typically service accounts are created via Ansible scripts, but Ansible’s defaults are not good choices for accounts that are not used by a person.  The following parameters are suggested for service accounts unless that account is also intended to be used by a human administrator (which is a bad practice that should be avoided for any new development) :
+
+- Specify /usr/sbin/nologin as the shell
+- Specify /nonexistent as the home directory
+- Specify that the home directory should not be created
+- Set both UID and GID in the “System” range
+
+Example Ansible parameters:
+
+    shell: /usr/sbin/nologin
+    home: /nonexistent
+    createhome: no
+    system: yes
+
+If your service account is not a login account but your process still needs a home directory, do not specify /tmp as the home.  Instead specify a directory that is accessible only by that services’ processes.
