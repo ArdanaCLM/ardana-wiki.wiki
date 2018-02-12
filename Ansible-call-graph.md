@@ -23,7 +23,7 @@ fixing a load of bugs, adding a few enhancements, and [taking over maintainershi
 Here is a very cryptic HOWTO:
 
     zypper in ruby2.1-rubygem-bundler
-    git clone -b fixes https://github.com/aspiers/ansible-viz
+    git clone https://github.com/aspiers/ansible-viz
     cd ansible-viz/
     bundle
     bundle exec ruby ansible-viz.rb ~/ardana-dev-tools/ansible
