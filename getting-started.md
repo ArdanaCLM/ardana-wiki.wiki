@@ -53,9 +53,11 @@ will probably continue to be for quite a long time).
 | Can log in and modify cloud | Yes | Yes |
 | Flexibility of configuration | Very flexible | Opinionated, not yet flexible |
 | Runs on | any `libvirt` hypervisor | [ECP](https://engcloud.prv.suse.net/project/instances/) |
-| Triggered | manually / automatically via Gerrit reviews (gozer) | by manual runs of Jenkins job (i.e. no CI yet) | 
+| CI | triggered automatically via Gerrit reviews (gozer) | **none yet** |
+| Developer testing | Manually run `astack.sh` | Manually run Jenkins job |
 | Input models supported | Several | Only one (will change soon) |
-| Build phase | Builds product artifacts and ISO itself | None (relies on IBS to build them) |
+| Build phase | Builds product artifacts and ISO itself | None (relies on IBS to build packages) |
+| Productizable artifacts delivered from build phase to deploy/test phase | ISO containing tarballs | IBS repositories |
 | Installation of venvs | From tarballs | From rpms built in IBS |
 | `deployer_media_legacy_layout` Ansible variable | `true` | `false` |
 
