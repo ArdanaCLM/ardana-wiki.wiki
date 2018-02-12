@@ -55,7 +55,7 @@ will probably continue to be for quite a long time).
 | Runs on | any `libvirt` hypervisor | [ECP](https://engcloud.prv.suse.net/project/instances/) |
 | CI | triggered automatically via Gerrit reviews (gozer) | **none yet** |
 | Developer testing | Manually run `astack.sh` | Manually run Jenkins job |
-| Input models supported | Several | Only one (will change soon) |
+| Input models supported | Several | `deployerincloud-lite` and `std-min` (will increase soon) |
 | Build phase | Builds product artifacts and ISO itself | None (relies on IBS to build packages) |
 | Productizable artifacts delivered from build phase to deploy/test phase | ISO containing tarballs | IBS repositories |
 | Installation of venvs | From tarballs | From rpms built in IBS |
