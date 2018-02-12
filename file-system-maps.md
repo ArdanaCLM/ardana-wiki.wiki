@@ -10,7 +10,7 @@ started](getting-started) guide.
         *    [`ardana-dev-tools`](#ardana-dev-tools)
     *   [Cached artifacts used by build](#cached-artifacts-used-by-build)
 *   [The deployer node](#the-deployer-node)
-    *   [`/home/$ARDANAUSER`](#homeardanauser)
+    *   [`~$ARDANAUSER`](#ardanauser)
     *   [`/opt`](#opt)
 *   [Cloud nodes](#cloud-nodes)
 *   [See also](#see-also)
@@ -142,10 +142,14 @@ These all live under `~/.cache-ardana/`:
 
 ## The deployer node
 
-### `/home/$ARDANAUSER`
+### `~$ARDANAUSER`
 
-This is typically `/home/stack`, or `/home/ardanauser` in CI runs -
-should be flexible since playbooks set
+In legacy deployments, this is typically `/home/stack`, or
+`/home/ardanauser` in CI runs.  In SUSEified deployments, it's
+`/var/lib/ardana` which is the home directory for the `ardana` user
+(or `~ardana` for short).
+
+In any case, it's flexible since playbooks set
 
     ardanauser : "{{ ansible_env['USER'] }}"
 
