@@ -59,6 +59,7 @@ will probably continue to be for quite a long time).
 | Build phase | Builds product artifacts and ISO itself | None (relies on IBS to build packages) |
 | Productizable artifacts delivered from build phase to deploy/test phase | ISO containing tarballs | IBS-built ISO [unpacked](http://provo-clouddata.cloud.suse.de/repos/x86_64/SUSE-OpenStack-Cloud-8-devel-staging/) to clouddata server |
 | Installation of venvs | From tarballs | From rpms built in IBS |
+| Source of installation bootstrap script | [`ardana-init.bash.j2` in Gerrit](https://gerrit.suse.provo.cloud/gitweb?p=ardana/ardana-dev-tools.git;a=blob;f=ansible/roles/deployer/templates/ardana-init.bash.j2;hb=HEAD) | [`ardana-init.bash` in `D:C:8:S` ](https://build.suse.de/package/view_file/Devel:Cloud:8:Staging/ardana-ansible/ardana-init.bash?expand=1) |
 | `deployer_media_legacy_layout` Ansible variable | `true` | `false` |
 
 We hope to unify these approaches together over the next few months.
