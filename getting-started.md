@@ -57,7 +57,7 @@ will probably continue to be for quite a long time).
 | Developer testing | Manually run `astack.sh` | Manually run Jenkins job |
 | Input models supported | Several | `deployerincloud-lite` and `std-min` (will increase soon) |
 | Build phase | Builds product artifacts and ISO itself | None (relies on IBS to build packages) |
-| Productizable artifacts delivered from build phase to deploy/test phase | ISO containing tarballs | IBS repositories |
+| Productizable artifacts delivered from build phase to deploy/test phase | ISO containing tarballs | IBS-built ISO [unpacked](http://provo-clouddata.cloud.suse.de/repos/x86_64/SUSE-OpenStack-Cloud-8-devel-staging/) to clouddata server |
 | Installation of venvs | From tarballs | From rpms built in IBS |
 | `deployer_media_legacy_layout` Ansible variable | `true` | `false` |
 
