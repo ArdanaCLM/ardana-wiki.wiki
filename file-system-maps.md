@@ -229,9 +229,9 @@ In any case, it's flexible since playbooks set
     (`PACKAGE_CONSTANTS.REPO_DIR`)
     *   `/opt/ardana_packager/ardana` rebranded from `/opt/hlm_packager/hlm`
         *   in HLM, contains things like OS ISOs and repos
-    *   `/opt/ardana_packager/ardana-0.9.0` rebranded from `/opt/hlm_packager/hos-5.0.0`
+    *   `/opt/ardana_packager/ardana-8` rebranded from `/opt/hlm_packager/hos-5.0.0`
         *   this is where the unpacked venvs are stored, e.g.
-        *   `/opt/ardana_packager/ardana-0.9.0/sles_venv`
+        *   `/opt/ardana_packager/ardana-8/sles_venv`
             *   packages - text file indexing all the venvs
 
 ## Cloud nodes
