@@ -48,8 +48,9 @@ will probably continue to be for quite a long time).
 | Ardana deployment technique | `astack.sh` | `ardana-job` |
 | --------------------------- | ----------- | -------------|
 | Documentation | This page (see below) | [doc in `automation` repo](https://github.com/SUSE-Cloud/automation/blob/master/docs/ardana/testing.md) |
-| Mode | "Legacy", like HLM | "Non-legacy" / "SUSEified" |
+| Mode | "Legacy", like HLM if using --c8-hos, "suseified" if using --c8 | "Non-legacy" / "SUSEified" |
 | Ease of use | Fairly easy | Very easy (just trigger Jenkins job) |
+| Can supply local repositories for testing work in progress before install | Yes | No |
 | Can log in and modify cloud | Yes | Yes |
 | Flexibility of configuration | Very flexible | Opinionated, not yet flexible |
 | Runs on | any `libvirt` hypervisor | [ECP](https://engcloud.prv.suse.net/project/instances/) |
@@ -57,8 +58,8 @@ will probably continue to be for quite a long time).
 | Developer testing | Manually run `astack.sh` | Manually run Jenkins job |
 | Input models supported | Several | `deployerincloud-lite` and `std-min` (will increase soon) |
 | Build phase | Builds product artifacts and ISO itself | None (relies on IBS to build packages) |
-| Productizable artifacts delivered from build phase to deploy/test phase | ISO containing tarballs | IBS-built ISO [unpacked](http://provo-clouddata.cloud.suse.de/repos/x86_64/SUSE-OpenStack-Cloud-8-devel-staging/) to clouddata server |
-| Installation of venvs | From tarballs | From rpms built in IBS |
+| Productizable artifacts delivered from build phase to deploy/test phase | ISO containing tarballs, specified rpm repos | IBS-built ISO [unpacked](http://provo-clouddata.cloud.suse.de/repos/x86_64/SUSE-OpenStack-Cloud-8-devel-staging/) to clouddata server |
+| Installation of venvs | From tarballs or rpms | From rpms built in IBS |
 | Source of installation bootstrap script | [`ardana-init.bash.j2` in Gerrit](https://gerrit.suse.provo.cloud/gitweb?p=ardana/ardana-dev-tools.git;a=blob;f=ansible/roles/deployer/templates/ardana-init.bash.j2;hb=HEAD) | [`ardana-init.bash` in `D:C:8:S` ](https://build.suse.de/package/view_file/Devel:Cloud:8:Staging/ardana-ansible/ardana-init.bash?expand=1) |
 | `deployer_media_legacy_layout` Ansible variable | `true` | `false` |
 
@@ -94,6 +95,8 @@ We hope to unify these approaches together over the next few months.
 
 * Ardana [file system maps](file-system-maps) wiki page should help with navigating the files and directories mentioned in this guide
 
+* [astack.sh README file](http://git.suse.provo.cloud/cgit/ardana/ardana-dev-tools/tree/README.md)
+
 ## Known Issues
 
 There are no known issues - Ardana is perfectly working and guaranteed
@@ -113,7 +116,9 @@ cloud. It is a good idea to clone the `ardana-input-model.git` repo, as
 that speeds up vagrant commands such as `vagrant status` or `vagrant ssh`.
 
 **NOTE: Additional local clones of Ardana repos must be cloned at the
-same level as the ardana-dev-tools.git repo.**
+same level as the ardana-dev-tools.git repo. This is especially useful
+for testing WIP, such as a change to a -ansible repo, as these additional
+local clones are picked up and used in the deployment.**
 
 ## Setting up your environment
 
@@ -171,9 +176,7 @@ This will create a three node cloud:
   * A single controller VM node that also acts as the deployer
   * 2 x compute VMs
 
-NOTE: The default distro is still hLinux, so if you want SLES VMs you
-will need to include `--sles-deployer --sles-control --sles-compute`;
-this should be changed soon.
+The default distro is now SLES.
 
 Alternatively try creating a `std-split` cloud which consists of 5 VMs
    * A dedicated deployer
@@ -183,8 +186,7 @@ Alternatively try creating a `std-split` cloud which consists of 5 VMs
        * 1 node OpenStack Core cluster
    * 1 compute
 
-There is also a new `dac-min` model support for which should merge soon
-which is:
+There is also a new `dac-min` model which is:
 
    * 1 controller node, that is also a deployer
    * 1 compute node
@@ -199,7 +201,7 @@ If you want to create one of the other clouds, e.g. `minimal`,
 `deployerincloud`, `std-min`, or `standard`, then append the cloud name to
 the end of the `astack.sh` command line, e.g.:
 
-    % ardana-dev-tools/bin/astack.sh --sles-compute standard
+    % ardana-dev-tools/bin/astack.sh --c8 standard
 
 NOTE: `standard` requires ~90G to setup & run reliably, so probably not
 a good idea to play with on a system with only 64G RAM.  `std-min` is
@@ -216,29 +218,30 @@ the `cleanup-slave` script, e.g.
 
 If you have successfully deployed a cloud, and don't need to update
 any of the components then you can quick deploy a new cloud using the
-`--tarball` option to `astack.sh`.
+`--tarball` option to `astack.sh`.  Alternately you can use the 
+`--no-artifacts` to avoid downloading the ISOs or other inputs if you
+have already successfully deployed.
 
 For example if you deployed a `minimal` cloud previously to validate
 that all the components build and deploy successfully, with this
 command:
 
-    % ardana-dev-tools/bin/astack.sh --sles minimal
+    % ardana-dev-tools/bin/astack.sh --c8 dac-min
 
 Then you can re-deploy as a `deployerincloud-lite`, without having to
 rebuild anything, as follows:
 
     % ardana-dev-tools/bin/cleanup-slave
     % mv ardana-dev-tools/scratch-master/deployer_output/ardana-0.9.0-2017*.tar .
-    % ardana-dev-tools/bin/astack.sh --no-setup --tarball $(readlink -e ardana-0.9.0-2017*.tar | sort | tail -1)  --sles-compute deployerincloud-lite
+    % ardana-dev-tools/bin/astack.sh --no-setup --tarball $(readlink -e ardana-0.9.0-2017*.tar | sort | tail -1)  --c8 deployerincloud-lite
 
 
 This will re-use the _**deployer tarball**_ from the previous run, and
 skip the setup and build phases, and just provision the cloud, and
 deploy it.
 
-NOTE: If you previously did not specify either `--sles` or
-`--sles-compute` the existing tarball won't contain SLES venvs, and
-cannot be used to deploy SLES computes.
+NOTE: If you need to test with RHEL support, look for the --rhel 
+and --rhel-compute options in the README.md.
 
 ## Where to find logs
 
